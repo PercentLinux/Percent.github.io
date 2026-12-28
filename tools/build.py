@@ -28,7 +28,7 @@ def page(file,title,body):
 <title>{title}</title>
 <meta name="description" content="Percent Linux 0.1 Astraea, a Debian 13 based Linux distribution in early development.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=20261228-20">
+<link rel="stylesheet" href="style.css?v=20261228-21">
 </head>
 <body data-page="{file[:-5]}">
 <header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
@@ -59,6 +59,7 @@ feats=''.join('<div>'+t('h3',h,hf)+t('p',a,b)+'</div>' for h,hf,a,b in [
  ('Your call','با تو','Updates you read and approve first.','به‌روزرسانی را اول می‌خوانی و تأیید می‌کنی.')])
 page('index.html','Percent Linux 0.1 Astraea',f"""
 <section class="home-hero">
+  <figure class="home-hero-art"><canvas id="mosaic" data-src="assets/photos/abbey.jpg" role="img" aria-label="A ruined abbey in warm monochrome mosaic dithering"></canvas><figcaption><span>01 — ASTRAEA</span><span data-i18n="Touch a tile. Click to shuffle.">Touch a tile. Click to shuffle.</span></figcaption></figure>
   <div class="home-hero-copy">
     <p class="eyebrow">PERCENT LINUX <span>/</span> DEBIAN 13</p>
     <h1 dir="ltr">Percent<br>Linux</h1>
@@ -68,7 +69,6 @@ page('index.html','Percent Linux 0.1 Astraea',f"""
     <div class="home-hero-actions">{t('a','Get Percent','Percent را بگیر','class="btn" href="#get"')}{t('a','Look inside','داخلش را ببین','class="text" href="showroom.html"')}</div>
     <div class="home-hero-meta"><span>0.1 / ASTRAEA</span><span>EARLY DEVELOPMENT</span></div>
   </div>
-  <figure class="home-hero-art"><canvas id="mosaic" data-src="assets/photos/abbey.jpg" role="img" aria-label="A ruined abbey in warm monochrome mosaic dithering"></canvas><figcaption><span>01 — ASTRAEA</span><span data-i18n="Touch a tile. Click to shuffle.">Touch a tile. Click to shuffle.</span></figcaption></figure>
 </section>
 <canvas class="dither" aria-hidden="true"></canvas>
 <section class="overview">
