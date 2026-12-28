@@ -143,32 +143,12 @@ footer{padding-top:60px;border-top:2px solid var(--line)}
 .nav-menu a:hover{padding-inline-start:18px}
 @keyframes menu-in{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
 
-.art-section{padding-top:56px;padding-bottom:84px}
-.art-heading{display:grid;grid-template-columns:1fr minmax(0,2fr);column-gap:34px;align-items:end;margin-bottom:28px}
-.art-heading .eyebrow{grid-column:1/-1;color:var(--mute);font:.72rem Mono,monospace;letter-spacing:.14em;margin-bottom:16px}
-.art-heading h2{margin-bottom:0}
-.art-heading .lead{max-width:48ch;margin:0;color:var(--mute);font-size:1rem}
-.art-grid{display:grid;grid-template-columns:1.16fr .92fr .92fr;gap:18px;align-items:start}
-.art-card{min-width:0;overflow:hidden}
-.art-card>a{display:block;overflow:hidden;background:#17140f}
-.art-card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;filter:saturate(.7) contrast(1.02);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .65s ease}
-.art-card.art-tall img{aspect-ratio:4/5}
-.art-card:hover img{transform:scale(1.035);filter:saturate(.95) contrast(1.02)}
-.art-card figcaption{display:grid;gap:4px;margin:0;padding:13px 0 0}
-.art-card figcaption span{font:.68rem Mono,monospace;letter-spacing:.09em;color:var(--mute)}
-.art-card figcaption strong{font:400 1.2rem/1.35 var(--head);letter-spacing:.01em}
-.art-card figcaption a{width:max-content;max-width:100%;font-size:.77rem;color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
-.art-card figcaption a:hover{color:var(--sage);border-color:var(--sage)}
-.art-note{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-size:.82rem;color:var(--mute);max-width:70ch}
-
 .reveal-on-scroll{opacity:0;transform:translateY(18px);transition:opacity .72s ease,transform .72s cubic-bezier(.2,.7,.2,1)}
 .reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
 .hero figure{animation:hero-arrive .95s cubic-bezier(.2,.7,.2,1) both}
 .hero>div{animation:hero-copy .72s ease-out both}
 @keyframes hero-arrive{from{opacity:0;transform:translateY(20px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes hero-copy{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
-.art-card{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.art-card:hover{transform:translateY(-4px)}
 .btn,.btn-outline,.text{transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
 .btn:active,.btn-outline:active,.text:active{transform:translateY(1px)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:4px}
@@ -183,15 +163,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:4px}
   .art-heading{grid-template-columns:1fr;gap:12px}
   .art-heading .eyebrow{margin-bottom:2px}
   .art-heading .lead{max-width:42ch}
-  .art-grid{grid-template-columns:1fr 1fr;gap:18px 12px}
-  .art-card.art-tall{grid-column:1/-1}
-  .art-card.art-tall img{aspect-ratio:16/10}
-  .art-card:not(.art-tall) img{aspect-ratio:4/5}
-  .art-card figcaption strong{font-size:1.02rem}
-  .art-card figcaption a{font-size:.68rem}
-}
+  }
 @media(prefers-reduced-motion:reduce){
   .reveal-on-scroll{opacity:1!important;transform:none!important;transition:none!important}
   .hero figure,.hero>div{animation:none!important}
-  .art-card,.art-card img,.nav-menu,.language-globe svg{transition:none!important;animation:none!important}
+  .nav-menu,.language-globe svg{transition:none!important;animation:none!important}
 }
