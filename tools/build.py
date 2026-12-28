@@ -11,7 +11,7 @@ LANG_SWITCH='<label class="language-globe" title="Choose language"><span class="
 def page(file,title,body):
     nav=''.join(t('a',en,en,f'href="{h}"'+(' aria-current="page"' if h==file else '')) for h,en,_ in NAV)
     more='<details class="nav-more"><summary>'+t('span','More','More')+'</summary><div class="nav-menu">'+''.join(t('a',en,en,f'href="{h}"'+(' aria-current="page"' if h==file else '')) for h,en,_ in MORE)+'</div></details>'
-    foot_image = '' if file == 'showroom.html' else '<div class="foot-visual"><img class="foot-image" src="assets/footer-hallway.jpg" alt="" aria-hidden="true" loading="lazy"></div>'
+    foot_image = '' if file == 'showroom.html' else '<div class="foot-visual"><img class="foot-image" src="assets/footer-hallway.png" alt="" aria-hidden="true" loading="lazy"></div>'
     def col(h,items): return '<div>'+t('h3',h,h)+''.join(t('a',en,en,f'href="{u}"') for u,en in items)+'</div>'
     foot=('<footer id="index"><div class="cols">'
       +col('Explore',[('index.html','Home'),('download.html','Get Percent'),('apps.html','Apps'),('showroom.html','Showroom'),('versions.html','Versions')])
