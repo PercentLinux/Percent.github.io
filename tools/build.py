@@ -4,8 +4,8 @@ ORG='https://github.com/PercentLinux'; CODE='https://github.com/IrahaX/percent-l
 PUR='https://github.com/IrahaX/Percent-User-Repo'; ISSUES=ORG+'/Percent.github.io/issues'
 
 def t(tag,en,fa,attrs=''): return f'<{tag} {attrs} data-i18n="{escape(en)}">{en}</{tag}>'
-NAV=[('download.html','Get Percent','Get Percent'),('apps.html','Apps','Apps'),('showroom.html','Showroom','Showroom')]
-MORE=[('versions.html','Versions','Versions'),('docs.html','Docs','Docs'),('changelog.html','Changelog','Changelog'),('verify.html','Verify downloads','Verify downloads'),('security.html','Security','Security'),('faq.html','FAQ','FAQ'),('support.html','Support','Support'),('develop.html','Develop','Develop')]
+NAV=[('download.html','Get Percent','Get Percent'),('showroom.html','Showroom','Showroom')]
+MORE=[('apps.html','Apps','Apps'),('versions.html','Versions','Versions'),('docs.html','Docs','Docs'),('changelog.html','Changelog','Changelog'),('verify.html','Verify downloads','Verify downloads'),('security.html','Security','Security'),('faq.html','FAQ','FAQ'),('support.html','Support','Support'),('develop.html','Develop','Develop')]
 LANG_SWITCH='<label class="language-globe" title="Choose language"><span class="sr-only">Choose language</span><select id="language" aria-label="Choose language"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt-BR">Português (Brasil)</option></select><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></label>'
 
 def page(file,title,body):
