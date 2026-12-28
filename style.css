@@ -295,3 +295,8 @@ body:has(.ryoku-hero) .nav{position:absolute;top:0;right:0;left:0;min-height:76p
 body:has(.ryoku-hero) .nav nav>a,body:has(.ryoku-hero) .nav-more>summary{color:var(--sage)}
 @media(max-width:760px){.nav{min-height:68px;gap:12px;padding:10px 5vw}.nav .brand{gap:8px;font-size:.98rem}.nav .brand img{width:36px;height:30px}.nav nav{gap:clamp(10px,3vw,18px);overflow:visible}.nav nav>a,.nav-more>summary{font-size:.84rem}.nav-more>summary:after{margin-left:7px;width:5px;height:5px}.nav .language-globe{width:28px;height:36px;margin-left:0}.nav .language-globe svg{width:21px;height:21px}.nav-menu{right:0;left:auto}}
 @media(max-width:390px){.nav{gap:9px;padding-inline:4vw}.nav .brand{gap:6px;font-size:.9rem}.nav .brand img{width:31px;height:27px}.nav nav{gap:9px}.nav nav>a,.nav-more>summary{font-size:.78rem}.nav .language-globe{width:23px}}
+
+/* Shared asymmetric button cut — top-right and bottom-left */
+.btn,.btn-outline,.text,button{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+/* Keep compact utility controls square and fully clickable */
+#cells button,#ws button,.strip button,#apps button,.langs button,.icon-button{clip-path:none}
