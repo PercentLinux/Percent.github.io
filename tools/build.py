@@ -28,7 +28,7 @@ def page(file,title,body):
 <title>{title}</title>
 <meta name="description" content="Percent Linux 0.1 Astraea, a Debian 13 based Linux distribution in early development.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=20261228-16">
+<link rel="stylesheet" href="style.css?v=20261228-17">
 </head>
 <body data-page="{file[:-5]}">
 <header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
@@ -62,7 +62,8 @@ page('index.html','Percent Linux 0.1 Astraea',f"""
   <div class="hero-copy">
     <p class="eyebrow">PERCENT LINUX <span>/</span> DEBIAN 13</p>
     <h1 dir="ltr">Percent<br>Linux <span class="hero-version">0.1 Astraea</span></h1>
-    \${lead('A Debian based distribution that stays in your hands. Patience is a virtue, and this one is still being built.','توزیعی بر پایه Debian که اختیارش با توست. صبر فضیلت است، و این یکی هنوز در حال ساخت است.')}
+    <p class="hero-tagline">Patience is a virtue.</p>
+    {lead('A Debian based distribution that stays in your hands. This one is still being built.','توزیعی بر پایه Debian که اختیارش با توست و هنوز در حال ساخت است.')}
     <div class="row">{t('a','Get Percent','Percent را بگیر','class="btn" href="#get"')}{t('a','Look inside','داخلش را ببین','class="text" href="showroom.html"')}</div>
     <div class="hero-meta"><span>0.1 / ASTRAEA</span><span>EARLY DEVELOPMENT</span></div>
   </div>
@@ -72,8 +73,7 @@ page('index.html','Percent Linux 0.1 Astraea',f"""
 <section class="overview">
   <div class="overview-heading"><p class="eyebrow">THE FOUNDATION <span>/</span> 01</p><h2 data-i18n="A system built around choice">A system built around choice</h2></div>
   <div class="feats">{feats}</div>
-</section> aria-hidden="true"></canvas>
-<section><div class="feats">{feats}</div></section>
+</section>
 <section id="get">
   <div class="split">
     <div>{t('h2','Get Percent','Percent را بگیر')}
