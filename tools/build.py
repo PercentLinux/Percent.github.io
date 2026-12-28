@@ -28,7 +28,7 @@ def page(file,title,body):
 <title>{title}</title>
 <meta name="description" content="Percent Linux 0.1 Astraea, a Debian 13 based Linux distribution in early development.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=20261228-23">
+<link rel="stylesheet" href="style.css?v=20261228-24">
 </head>
 <body data-page="{file[:-5]}">
 <header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
@@ -67,12 +67,7 @@ page('index.html','Percent Linux 0.1 Astraea',f"""
       </pattern></defs>
       <rect width="1440" height="900" fill="url(#percent-contours)"/>
     </svg>
-    <a class="ryoku-hero-profile" href="https://github.com/PercentLinux" aria-label="Percent Linux on GitHub">
-      <span class="ryoku-hero-profile-name">0.1 / ASTRAEA</span>
-      <span class="ryoku-hero-profile-mark"><img src="assets/percent-logo.png" alt=""></span>
-      <span class="ryoku-hero-profile-name">PERCENT LINUX</span>
-      <span class="ryoku-hero-profile-link">github.com/PercentLinux</span>
-    </a>
+
     <span class="ryoku-hero-cross one" aria-hidden="true">+</span><span class="ryoku-hero-cross two" aria-hidden="true">+</span><span class="ryoku-hero-cross three" aria-hidden="true">+</span>
     <div class="ryoku-hero-scene-meta"><span>01 — ASTRAEA</span><span>DEBIAN 13 / AMD64</span></div>
   </div>
