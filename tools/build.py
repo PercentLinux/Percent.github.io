@@ -4,8 +4,8 @@ ORG='https://github.com/PercentLinux'; CODE='https://github.com/IrahaX/percent-l
 PUR='https://github.com/IrahaX/Percent-User-Repo'; ISSUES=ORG+'/Percent.github.io/issues'
 
 def t(tag,en,fa,attrs=''): return f'<{tag} {attrs} data-i18n="{escape(en)}">{en}</{tag}>'
-NAV=[]
-MORE=[('download.html','Get Percent','Get Percent'),('apps.html','Apps','Apps'),('showroom.html','Showroom','Showroom'),('versions.html','Versions','Versions'),('docs.html','Docs','Docs'),('changelog.html','Changelog','Changelog'),('verify.html','Verify downloads','Verify downloads'),('security.html','Security','Security'),('faq.html','FAQ','FAQ'),('support.html','Support','Support'),('develop.html','Develop','Develop')]
+NAV=[('showroom.html','Showroom','Showroom'),('https://github.com/PercentLinux','Account','Account')]
+MORE=[('download.html','Get Percent','Get Percent'),('apps.html','Apps','Apps'),('versions.html','Versions','Versions'),('docs.html','Docs','Docs'),('changelog.html','Changelog','Changelog'),('verify.html','Verify downloads','Verify downloads'),('security.html','Security','Security'),('faq.html','FAQ','FAQ'),('support.html','Support','Support'),('develop.html','Develop','Develop')]
 LANG_SWITCH='<label class="language-globe" title="Choose language"><span class="sr-only">Choose language</span><select id="language" aria-label="Choose language"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt-BR">Português (Brasil)</option></select><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></label>'
 
 def page(file,title,body):
@@ -17,7 +17,7 @@ def page(file,title,body):
       +col('Explore',[('index.html','Home'),('download.html','Get Percent'),('apps.html','Apps'),('showroom.html','Showroom'),('versions.html','Versions')])
       +col('Learn',[('docs.html','Documentation'),('changelog.html','Changelog'),('verify.html','Verify downloads'),('security.html','Security'),('faq.html','FAQ'),('https://github.com/irahax/percent-linux/tree/main/docs','Source documentation')])
       +col('Develop',[('develop.html','Contribute'),('support.html','Support'),('https://github.com/irahax/percent-linux','Percent Linux source'),('https://github.com/irahax/Aqua','Aqua source'),('https://github.com/irahax/percent-shell','%Shell source'),('https://github.com/irahax/Percent-User-Repo','PUR recipes'),('https://github.com/PercentLinux/Percent.github.io/issues','Report a problem')])
-      +'</div>'+LANG_SWITCH+foot_image+'<div class="fine">'
+      +'</div>'+foot_image+'<div class="fine">'
       +t('p','Percent 2026, MIT','Percent 2026, MIT')
       +'</div></footer>')
     html=f'''<!doctype html>
@@ -28,11 +28,11 @@ def page(file,title,body):
 <title>{title}</title>
 <meta name="description" content="Percent Linux 0.1 Astraea, a Debian 13 based Linux distribution in early development.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=20261228-24">
+<link rel="stylesheet" href="style.css?v=20261228-25">
 </head>
 <body data-page="{file[:-5]}">
 <header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
-<nav>{nav}{more}</nav></header>
+<nav>{nav}{more}{LANG_SWITCH}</nav></header>
 <main>
 {body}
 </main>
