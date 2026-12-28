@@ -4,20 +4,14 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 let fa=store.get('lang')==='fa';const tr=(en,f)=>fa?f:en;
 const redraw=[];
-const texts=$$('[data-fa]:not(#floatsrc [data-fa])').map(e=>[e,e.innerHTML]);
+const texts=$$('[data-fa]:not(#strip button)').map(e=>[e,e.innerHTML]);
 function setLang(v){fa=v;const h=document.documentElement;h.lang=v?'fa':'en';h.dir=v?'rtl':'ltr';store.set('lang',v?'fa':'en');
   texts.forEach(([e,en])=>{if(v)e.textContent=e.dataset.fa;else e.innerHTML=en});
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.lang==='fa')===v));redraw.forEach(f=>f())}
 $('#globe').onclick=()=>setLang(!fa);
 $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang==='fa'));
 
-/* home: crosshairs, copy, generations */
-if($('#glyphs')){
-  const g=$('#glyphs');for(let i=0;i<14;i++){const s=el('span',null,['+','=','−','+'][i%4]);
-    s.style.left=28+Math.random()*44+'%';s.style.top=12+Math.random()*52+'%';g.append(s)}
-  if(!calm){setInterval(()=>{const s=g.children[Math.random()*g.children.length|0];s.style.left=20+Math.random()*60+'%';s.style.top=8+Math.random()*62+'%'},350);
-    $('.hero').onpointermove=e=>{const r=e.currentTarget.getBoundingClientRect();$('#target').style.translate=`${(e.clientX-r.left-r.width/2)*.05}px ${(e.clientY-r.top-r.height/2)*.05}px`}}
-}
+/* home: copy, generations */
 if($('#copy'))$('#copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText($('#snip').textContent);b.textContent=tr('Copied','کپی شد')}catch{getSelection().selectAllChildren($('#snip'));b.textContent=tr('Selected','انتخاب شد')}setTimeout(()=>b.textContent=tr('Copy','کپی'),2000)};
 if($('#copy'))redraw.push(()=>$('#copy').textContent=tr('Copy','کپی'));
 if($('#gens')){
@@ -59,14 +53,15 @@ if($('#policies')){
   say('Type help to start.');show();
 }
 
-/* showroom: floating frame, lightbox, desktop simulation */
-if($('#float')){
-  const src=$$('#floatsrc>div');let i=0;
-  const next=()=>{const s=src[i%src.length],shot=s.firstElementChild.cloneNode(true);
-    $('#fshot').replaceChildren(shot);engrave($('#fshot'));$('#fname').textContent=s.dataset.name;
-    $('#fcap').textContent=(fa?s.dataset.fa:s.dataset.en)+' = =:+=:=- ++ -+';$('#fframe').href='#d-'+s.dataset.name.slice(0,-4)};
-  next();redraw.push(next);if(!calm)setInterval(()=>{if(scrollY<innerHeight){i++;next()}},4200);
-  $$('.zoom').forEach(b=>b.onclick=()=>{const s=b.firstElementChild.cloneNode(true);$('#lightbox').replaceChildren(s);$('#light').showModal();engrave($('#lightbox'))});
+/* showroom: viewer and desktop simulation */
+if($('#view')){
+  const thumbs=$$('#strip button');let i=0;
+  const show=()=>{const b=thumbs[i];$('#view').dataset.src=b.dataset.img;$('#view').setAttribute('aria-label',b.dataset.en);window.dither($('#view'));
+    $('#cap').textContent=fa?b.dataset.fa:b.dataset.en;thumbs.forEach(t=>t.setAttribute('aria-current',t===b));$('#strip').scrollTo({left:b.offsetLeft-$('#strip').clientWidth/2+b.clientWidth/2,behavior:'smooth'})};
+  const go=n=>{i=(n+thumbs.length)%thumbs.length;show()};
+  thumbs.forEach((b,n)=>b.onclick=()=>go(n));$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);
+  addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
+  redraw.push(show);show();
 
   const apps={Terminal:'percent@astraea ~\n$ cat /etc/percent-release\nAstraea 0.1\n$ echo "patience is a virtue"\npatience is a virtue',Maia:'Home\n  Documents/\n  Pictures/\n  Projects/percent-linux/',btop:'cpu0 ▮▮▮▯▯▯▯▯ 31%\ncpu1 ▮▮▯▯▯▯▯▯ 22%\ncpu2 ▮▮▮▮▮▯▯▯ 60%\ncpu3 ▮▯▯▯▯▯▯▯  9%',Zen:'percent linux\n\nPatience is a virtue.'};
   let cur=0,focus=0,ws=[['Terminal','btop','Maia'],['Zen'],[],[]];const desk=$('#desk');
