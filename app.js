@@ -1,6 +1,8 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const svgNS='http://www.w3.org/2000/svg';
+const icon=name=>{const s=document.createElementNS(svgNS,'svg');s.setAttribute('class','icon');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');const p=document.createElementNS(svgNS,'path');p.setAttribute('d',({check:'M5 12.5 9.5 17 19 7',circle:'M12 4.5a7.5 7.5 0 1 0 0 15a7.5 7.5 0 1 0 0-15',x:'M6 6l12 12M18 6 6 18'})[name]);s.append(p);return s};
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 let fa=store.get('lang')==='fa';const tr=(en,f)=>fa?f:en;
 const redraw=[];
@@ -29,7 +31,7 @@ if($('#gens')){
 const tasks=[['Debian 13 rootfs bootstrap script',1],['Separate Debian and Percent package manifests',1],['Release metadata for Astraea 0.1',1],['Shell syntax and manifest validation',1],['Release identity cross-check',1],['Locale and resolver setup',1],['Kernel script rejects missing config options',1],['Kernel checksums and provenance',1],['Rootfs validation script',1],['Kernel build script and CI workflow',1],['Architecture documents',1],['Reproducible rootfs build on CI',0],['Verified kernel package build',0],['Boot tests on VMs and hardware',0]];
 const goal=Math.round(tasks.filter(x=>x[1]).length/tasks.length*100);
 if($('#pct'))new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();let v=calm?goal:0;(function up(){$('#pct').textContent=v+'%';if(v++<goal)setTimeout(up,16)})()}).observe($('#pct'));
-if($('#cells'))tasks.forEach(([n,d])=>{const b=el('button',d?'done':'',d?'✓':'·');b.setAttribute('aria-label',n);b.onclick=()=>$('#task').textContent=n+': '+(d?tr('done','انجام شده'):tr('not yet','هنوز نه'));$('#cells').append(b)});
+if($('#cells'))tasks.forEach(([n,d])=>{const b=el('button',d?'done':'');b.append(icon(d?'check':'circle'));b.setAttribute('aria-label',n);b.onclick=()=>$('#task').textContent=n+': '+(d?tr('done','انجام شده'):tr('not yet','هنوز نه'));$('#cells').append(b)});
 
 /* versions: release letters */
 if($('#chan')){
@@ -67,7 +69,7 @@ if($('#view')){
   let cur=0,focus=0,ws=[['Terminal','btop','Maia'],['Zen'],[],[]];const desk=$('#desk');
   const draw=()=>{
     $('#ws').replaceChildren(...ws.map((_,n)=>{const b=el('button',n===cur?'on':'');b.setAttribute('aria-label','Workspace '+(n+1));b.onclick=()=>{cur=n;focus=0;draw()};return b}));
-    desk.replaceChildren(...ws[cur].map((n,j)=>{const w=el('article','win'+(j===focus?' on':'')),h=el('header'),x=el('button',null,'✕');x.setAttribute('aria-label','Close '+n);
+    desk.replaceChildren(...ws[cur].map((n,j)=>{const w=el('article','win'+(j===focus?' on':'')),h=el('header'),x=el('button','icon-button');x.append(icon('x'));x.setAttribute('aria-label','Close '+n);
       x.onclick=()=>{ws[cur].splice(j,1);focus=0;draw()};h.append(el('span',null,n),x);w.append(h,el('div',null,apps[n]));
       w.style.left=20+j*40+'px';w.style.top=20+j*60+'px';w.onpointerdown=()=>{focus=j;$$('.win').forEach(o=>o.classList.toggle('on',o===w))};
       h.onpointerdown=e=>{if(e.target===x||!desk.classList.contains('floating'))return;const ox=e.clientX-w.offsetLeft,oy=e.clientY-w.offsetTop;h.setPointerCapture(e.pointerId);
