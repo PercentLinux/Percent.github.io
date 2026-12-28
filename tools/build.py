@@ -11,7 +11,7 @@ LANG_SWITCH='<label class="language-globe" title="Choose language"><span class="
 def page(file,title,body):
     nav=''.join(t('a',en,en,f'href="{h}"'+(' aria-current="page"' if h==file else '')) for h,en,_ in NAV)
     more='<details class="nav-more"><summary>'+t('span','More','More')+'</summary><div class="nav-menu">'+''.join(t('a',en,en,f'href="{h}"'+(' aria-current="page"' if h==file else '')) for h,en,_ in MORE)+'</div></details>'
-    foot_image = '' if file == 'showroom.html' else '<canvas class="photo foot" data-src="assets/photos/abbey.jpg" aria-hidden="true"></canvas>'
+    foot_image = '' if file == 'showroom.html' else '<div class="foot-visual"><img class="foot-image" src="assets/footer-hallway.jpg" alt="" aria-hidden="true" loading="lazy"></div>'
     def col(h,items): return '<div>'+t('h3',h,h)+''.join(t('a',en,en,f'href="{u}"') for u,en in items)+'</div>'
     foot=('<footer id="index"><div class="cols">'
       +col('Explore',[('index.html','Home'),('download.html','Get Percent'),('apps.html','Apps'),('showroom.html','Showroom'),('versions.html','Versions')])
@@ -28,7 +28,7 @@ def page(file,title,body):
 <title>{title}</title>
 <meta name="description" content="Percent Linux 0.1 Astraea, a Debian 13 based Linux distribution in early development.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=20261228-31">
+<link rel="stylesheet" href="style.css?v=20261228-32">
 </head>
 <body data-page="{file[:-5]}">
 <header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
