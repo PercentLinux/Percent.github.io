@@ -7,7 +7,7 @@ const cache={};
 const load=s=>cache[s]||(cache[s]=new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=s}));
 function cover(x,img,W,H){const k=Math.max(W/img.width,H/img.height),w=img.width*k,h=img.height*k;x.drawImage(img,(W-w)/2,(H-h)/2,w,h)}
 function make(W,H){const c=document.createElement('canvas');c.width=W;c.height=H;return c}
-function palette(img,W,H){const c=make(W,H),q=c.getContext('2d');cover(q,img,W,H);const d=q.getImageData(0,0,W,H),p=d.data;for(let i=0;i<p.length;i+=4){const l=(p[i]*.3+p[i+1]*.59+p[i+2]*.11)/255;for(let k=0;k<3;k++)p[i+k]=Math.round(DARK[k]*(1-l)+LIGHT[k]*l)}q.putImageData(d,0,0);return c}
+function palette(img,W,H){const c=make(W,H),q=c.getContext('2d');cover(q,img,W,H);const d=q.getImageData(0,0,W,H),p=d.data;for(let i=0;i<p.length;i+=4){const v=Math.round(p[i]*.3+p[i+1]*.59+p[i+2]*.11);p[i]=p[i+1]=p[i+2]=v}q.putImageData(d,0,0);return c}
 /* one dithered copy: tiles with different dot sizes */
 function dithered(img,W,H){
   const out=make(W,H),o=out.getContext('2d');cover(o,img,W,H);
