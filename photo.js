@@ -1,7 +1,7 @@
 /* Mosaic dithering. Photos are dithered in tiles; hover or focus shows the real picture. */
 (()=>{
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DARK=[13,17,11],LIGHT=[185,212,169];
+const DARK=[7,6,6],LIGHT=[232,220,200];
 const B=[0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
 const cache={};
 const load=s=>cache[s]||(cache[s]=new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=s}));
