@@ -149,7 +149,7 @@ let locale=store.get('lang')||'en';
 if(!['en','de','es','fr','pt-BR'].includes(locale))locale='en';
 const tr=(en)=>translations[locale]?.[en]||en;
 const redraw=[];
-const texts=$('[data-i18n]').map(e=>[e,e.dataset.i18n]);
+const texts=$$('[data-i18n]').map(e=>[e,e.dataset.i18n]);
 function setLang(v){
   locale=['en','de','es','fr','pt-BR'].includes(v)?v:'en';
   document.documentElement.lang=locale;document.documentElement.dir='ltr';
@@ -228,7 +228,7 @@ if($('#view')){
   const clock=()=>$('#clock').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});clock();setInterval(clock,5000);draw();
 }
 /* Editorial reveal: content moves only as it enters the viewport. */
-const revealTargets=$('section:not(.hero), .art-card, .app, .doc-card, .status-grid article, .project-grid article');
+const revealTargets=$$('section:not(.hero), .art-card, .app, .doc-card, .status-grid article, .project-grid article');
 if(calm||!('IntersectionObserver' in window)){
   revealTargets.forEach(node=>node.classList.add('is-visible'));
 }else{
