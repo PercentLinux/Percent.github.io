@@ -145,3 +145,124 @@ page('versions.html','Versions | Percent',f'''
   <p id="meaning" class="small" aria-live="polite"></p>
 </section>
 ''')
+
+
+# ---------- download and build
+page('download.html','Get Percent | Percent Linux',f"""
+<section class="top">
+  {t('h1','Get Percent','Get Percent')}
+  {lead('Astraea 0.1 is a reproducible root-filesystem milestone. It is not a bootable ISO or an installer yet.','Astraea 0.1 is a reproducible root-filesystem milestone. It is not a bootable ISO or an installer yet.')}
+  <div class="status-grid">
+    <article><span class="status-label">AVAILABLE</span>{t('h2','Build a root filesystem','Build a root filesystem')}<p>Debian 13 Trixie base, configured with Percent identity and build metadata.</p><a class="btn" href="#rootfs">Build the rootfs</a></article>
+    <article><span class="status-label status-pending">NOT PUBLISHED</span>{t('h2','Bootable image','Bootable image')}<p>No installable ISO or USB image has been released.</p></article>
+    <article><span class="status-label status-pending">IN DEVELOPMENT</span>{t('h2','Installer','Installer')}<p>The terminal installer is planned, but is not ready to install a system.</p></article>
+  </div>
+</section>
+<section id="rootfs">
+  {t('h2','Build the root filesystem','Build the root filesystem')}
+  {lead('Use a Debian 13 or compatible Linux build host with network access and root privileges.','Use a Debian 13 or compatible Linux build host with network access and root privileges.')}
+  <div class="cmd" dir="ltr"><pre>sudo apt install git debootstrap debian-archive-keyring gpgv wget make
+git clone https://github.com/irahax/percent-linux
+cd percent-linux
+make check
+make rootfs
+make validate</pre></div>
+  <p class="small">The result is written to <code>build/rootfs</code>. It is a root filesystem, not a bootable installer. Review the build guide before using the output.</p>
+  <a class="btn-outline" href="https://github.com/irahax/percent-linux/blob/main/docs/BUILD.md">Read the build guide</a>
+</section>
+<section>
+  {t('h2','What is included','What is included')}
+  <div class="feature-list">
+    <p>Debian 13 Trixie base with separate Debian and Percent package manifests.</p>
+    <p>Percent release identity and initial system configuration.</p>
+    <p>Rootfs validation, package inventory, checksums and build provenance metadata.</p>
+    <p>Debian's kernel remains the boot fallback while the Percent kernel is being validated.</p>
+  </div>
+</section>
+""")
+
+# ---------- documentation hub
+doc_links=[
+('docs/BUILD.md','Build Astraea','Host requirements, rootfs build steps and safety boundaries.'),
+('docs/BASE-SYSTEM.md','Base system','The Debian foundation, default command-line toolkit and package ownership boundary.'),
+('docs/ARCHITECTURE.md','System architecture','How the base, repositories, Aqua, PUR, system generations and desktop fit together.'),
+('docs/RELEASE-AND-VERSIONING.md','Release and versioning','Channel codes, release types and numeric version rules.'),
+('docs/AQUA-VERSION-POLICY.md','Aqua version policy','The intended per-application version model and current implementation limits.'),
+('docs/SYSTEM-UPDATES-AND-ROLLBACK.md','System updates and recovery','The design for approved updates, system generations and rollback.'),
+('docs/DEFAULT-APPLICATIONS.md','Default applications','Installed defaults, optional choices and browser selection.'),
+('docs/DESKTOP-ARCHITECTURE.md','Desktop architecture','%Shell and the separate compositor adapter plan.'),
+('docs/IMPLEMENTATION-ROADMAP.md','Implementation roadmap','Completed baseline work, open release gates and next milestones.')
+]
+doc_cards=''.join(f'<a class="doc-card" href="https://github.com/irahax/percent-linux/blob/main/{path}"><span>{title}</span><p>{desc}</p><small>Open document</small></a>' for path,title,desc in doc_links)
+page('docs.html','Documentation | Percent Linux',f"""
+<section class="top">
+  {t('h1','Documentation','Documentation')}
+  {lead('Technical documents for building, understanding and contributing to Percent Linux.','Technical documents for building, understanding and contributing to Percent Linux.')}
+  <div class="doc-grid">{doc_cards}</div>
+</section>
+""")
+
+# ---------- changelog and project status
+page('changelog.html','Changelog | Percent Linux',f"""
+<section class="top">
+  {t('h1','Changelog','Changelog')}
+  {lead('Astraea 0.1 is the first reproducible bootstrap milestone. It is still under active development and is not a bootable release.','Astraea 0.1 is the first reproducible bootstrap milestone. It is still under active development and is not a bootable release.')}
+  <div class="now"><strong dir="ltr">0.1 Astraea</strong><p>Debian 13 Trixie root-filesystem bootstrap and Percent release identity.</p></div>
+  <h2>Implemented baseline</h2>
+  <div class="feature-list">
+    <p>Debian 13 rootfs bootstrap and separate Debian/Percent package manifests.</p>
+    <p>Release metadata, shell and manifest validation, and rootfs validation.</p>
+    <p>Kernel build script with configuration checks and build provenance output.</p>
+    <p>Architecture documentation for Aqua, updates, rollback, desktop and app selection.</p>
+  </div>
+  <h2>Still required before a bootable release</h2>
+  <div class="feature-list">
+    <p>Passing full CI rootfs build and artifact validation.</p>
+    <p>Verified kernel package build, package inspection and initramfs checks.</p>
+    <p>BIOS/MBR and UEFI boot tests in virtual machines and on hardware.</p>
+    <p>Installer, partitioning and first-boot end-to-end validation.</p>
+  </div>
+  <a class="btn-outline" href="https://github.com/irahax/percent-linux/blob/main/docs/IMPLEMENTATION-ROADMAP.md">Full implementation roadmap</a>
+</section>
+""")
+
+# ---------- verify downloads
+page('verify.html','Verify downloads | Percent Linux',f"""
+<section class="top">
+  {t('h1','Verify downloads','Verify downloads')}
+  {lead('There is no public ISO or install image to verify yet. This page will list artifact hashes and signature information when release images are published.','There is no public ISO or install image to verify yet. This page will list artifact hashes and signature information when release images are published.')}
+  <div class="showroom-empty">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+    <h2>No release artifacts published</h2>
+    <p>Do not treat a locally built root filesystem as an official bootable image. Follow the build instructions and inspect the generated manifest and checksums.</p>
+  </div>
+</section>
+<section>
+  {t('h2','What to verify when artifacts are available','What to verify when artifacts are available')}
+  <div class="feature-list">
+    <p>SHA-256 checksum matching the exact downloaded file.</p>
+    <p>Release signature and signing-key fingerprint published by Percent.</p>
+    <p>Build provenance, package lock and SBOM associated with the artifact.</p>
+  </div>
+  <a class="btn-outline" href="https://github.com/irahax/percent-linux/blob/main/docs/BUILD.md">Build and artifact documentation</a>
+</section>
+""")
+
+# ---------- development and contributing
+page('develop.html','Develop | Percent Linux',f"""
+<section class="top">
+  {t('h1','Develop with Percent','Develop with Percent')}
+  {lead('Percent is built in public. Each repository has a separate responsibility; planned features are not presented as shipped components.','Percent is built in public. Each repository has a separate responsibility; planned features are not presented as shipped components.')}
+  <div class="project-grid">
+    <article><h2>Percent Linux</h2><p>The Debian 13 base, release metadata, rootfs builder and implementation roadmap.</p><a class="btn-outline" href="https://github.com/irahax/percent-linux">Source repository</a></article>
+    <article><h2>Aqua</h2><p>An APT/dpkg frontend. The current CLI includes package and repository inspection, transaction previews and package holds; the cross-source per-app policy engine remains in development.</p><a class="btn-outline" href="https://github.com/irahax/Aqua">Aqua repository</a></article>
+    <article><h2>%Shell</h2><p>A Quickshell desktop layer with a Hyprland configuration. It is under development and is not yet a verified Percent desktop package.</p><a class="btn-outline" href="https://github.com/irahax/percent-shell">Shell repository</a></article>
+    <article><h2>PUR</h2><p>Recipe metadata and validation are present. Published recipes, sandboxed build workers and signed binary publication are not available yet.</p><a class="btn-outline" href="https://github.com/irahax/Percent-User-Repo">PUR repository</a></article>
+  </div>
+</section>
+<section>
+  {t('h2','Contributing','Contributing')}
+  <p>Start with the implementation roadmap and the repository documentation. Use GitHub issues for reproducible bugs, proposed changes and missing documentation. For PUR, read the recipe format and security model before proposing a package recipe.</p>
+  <div class="row"><a class="btn" href="https://github.com/irahax/percent-linux/issues">Report an issue</a><a class="btn-outline" href="https://github.com/irahax/Percent-User-Repo/blob/main/CONTRIBUTING.md">PUR contribution guide</a></div>
+</section>
+""")
