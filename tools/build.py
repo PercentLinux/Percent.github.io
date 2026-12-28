@@ -10,7 +10,7 @@ LANG_SWITCH='<label class="language-globe" title="Choose language"><span class="
 
 def page(file,title,body):
     nav=''.join(t('a',en,en,f'href="{h}"'+(' aria-current="page"' if h==file else '')) for h,en,_ in NAV)
-    more='<details class="nav-more"><summary>'+t('span','More','More')+'</summary><div class="nav-menu">'+''.join(t('a',en,en,f'href="{h}"') for h,en,_ in MORE)+'</div></details>'
+    more='<details class="nav-more"><summary>'+t('span','More','More')+'</summary><div class="nav-menu">'+''.join(t('a',en,en,f'href="{h}"'+(' aria-current="page"' if h==file else '')) for h,en,_ in MORE)+'</div></details>'
     foot_image = '' if file == 'showroom.html' else '<canvas class="photo foot" data-src="assets/photos/abbey.jpg" aria-hidden="true"></canvas>'
     def col(h,items): return '<div>'+t('h3',h,h)+''.join(t('a',en,en,f'href="{u}"') for u,en in items)+'</div>'
     foot=('<footer id="index"><div class="cols">'
