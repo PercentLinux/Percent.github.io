@@ -28,7 +28,7 @@ def page(file,title,body):
 <title>{title}</title>
 <meta name="description" content="Percent Linux 0.1 Astraea, a Debian 13 based Linux distribution in early development.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=20261228-12">
+<link rel="stylesheet" href="style.css?v=20261228-13">
 </head>
 <body data-page="{file[:-5]}">
 <header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
@@ -58,15 +58,21 @@ feats=''.join('<div>'+t('h3',h,hf)+t('p',a,b)+'</div>' for h,hf,a,b in [
  ('Aqua','Aqua','Each app gets its own version policy.','هر برنامه سیاست نسخه خودش را دارد.'),
  ('Your call','با تو','Updates you read and approve first.','به‌روزرسانی را اول می‌خوانی و تأیید می‌کنی.')])
 page('index.html','Percent Linux 0.1 Astraea',f"""
-<section class="hero">
-  <div>
-    <h1 dir="ltr">Percent Linux<br>0.1 Astraea</h1>
-    {lead('A Debian based distribution that stays in your hands. Patience is a virtue, and this one is still being built.','توزیعی بر پایه Debian که اختیارش با توست. صبر فضیلت است، و این یکی هنوز در حال ساخت است.')}
+<section class="hero hero-editorial">
+  <div class="hero-copy">
+    <p class="eyebrow">PERCENT LINUX <span>/</span> DEBIAN 13</p>
+    <h1 dir="ltr">Percent<br>Linux <span class="hero-version">0.1 Astraea</span></h1>
+    \${lead('A Debian based distribution that stays in your hands. Patience is a virtue, and this one is still being built.','توزیعی بر پایه Debian که اختیارش با توست. صبر فضیلت است، و این یکی هنوز در حال ساخت است.')}
     <div class="row">{t('a','Get Percent','Percent را بگیر','class="btn" href="#get"')}{t('a','Look inside','داخلش را ببین','class="text" href="showroom.html"')}</div>
+    <div class="hero-meta"><span>0.1 / ASTRAEA</span><span>EARLY DEVELOPMENT</span></div>
   </div>
-  <figure><canvas id="mosaic" data-src="assets/photos/abbey.jpg" role="img" aria-label="A ruined abbey in warm monochrome mosaic dithering"></canvas>{t('figcaption','Touch a tile. Click to shuffle.','روی کاشی‌ها دست بکش. کلیک کن تا به هم بریزند.')}</figure>
+  <figure class="hero-art"><canvas id="mosaic" data-src="assets/photos/abbey.jpg" role="img" aria-label="A ruined abbey in warm monochrome mosaic dithering"></canvas><figcaption><span>01 — ASTRAEA</span><span data-i18n="Touch a tile. Click to shuffle.">Touch a tile. Click to shuffle.</span></figcaption></figure>
 </section>
 <canvas class="dither" aria-hidden="true"></canvas>
+<section class="overview">
+  <div class="overview-heading"><p class="eyebrow">THE FOUNDATION <span>/</span> 01</p><h2 data-i18n="A system built around choice">A system built around choice</h2></div>
+  <div class="feats">{feats}</div>
+</section> aria-hidden="true"></canvas>
 <section><div class="feats">{feats}</div></section>
 <section id="get">
   <div class="split">
