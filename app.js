@@ -82,16 +82,16 @@ function setLang(v){
 $('#language')?.addEventListener('change',e=>setLang(e.target.value));
 
 /* home: copy, generations */
-if($('#copy'))$('#copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText($('#snip').textContent);b.textContent=tr('Copied','کپی شد')}catch{getSelection().selectAllChildren($('#snip'));b.textContent=tr('Selected','انتخاب شد')}setTimeout(()=>b.textContent=tr('Copy','کپی'),2000)};
-if($('#copy'))redraw.push(()=>$('#copy').textContent=tr('Copy','کپی'));
+if($('#copy'))$('#copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText($('#snip').textContent);b.textContent=tr('Copied')}catch{getSelection().selectAllChildren($('#snip'));b.textContent=tr('Selected')}setTimeout(()=>b.textContent=tr('Copy'),2000)};
+if($('#copy'))redraw.push(()=>$('#copy').textContent=tr('Copy'));
 if($('#gens')){
-  let gens=[{n:1},{n:2},{n:3}],at=2,msg=['Generation 3 is running.','نسل ۳ در حال اجراست.'];
+  let gens=[{n:1},{n:2},{n:3}],at=2,msg='Generation 3 is running.';
   const show=()=>{$('#gens').replaceChildren(...gens.map((g,i)=>{const b=el('button','gen'+(i===at?' on':'')+(g.bad?' bad':''));
     b.append(el('b',null,g.n),el('span',null,g.bad?'broken':i===at?'active':'known good'));
-    b.onclick=()=>{at=i;msg=g.bad?[`Generation ${g.n} is broken. Roll back.`,`نسل ${g.n} خراب است. برگرد.`]:[`Booted generation ${g.n}.`,`با نسل ${g.n} بوت شد.`];show()};return b}));$('#gmsg').textContent=tr(...msg)};
-  $('#upd').onclick=()=>{if(gens[at].bad)msg=['Roll back before updating.','اول برگرد، بعد به‌روزرسانی کن.'];else{const n=gens.at(-1).n+1;gens.push({n});if(gens.length>4)gens.shift();at=gens.length-1;msg=[`Generation ${n} is running.`,`نسل ${n} در حال اجراست.`]}show()};
-  $('#brk').onclick=()=>{gens[at].bad=true;msg=[`Generation ${gens[at].n} is broken. Your files are untouched.`,`نسل ${gens[at].n} خراب شد. فایل‌هایت دست‌نخورده‌اند.`];show()};
-  $('#back').onclick=()=>{const i=gens.findLastIndex((g,j)=>!g.bad&&j<at);if(i<0)msg=['No older healthy generation.','نسل سالم قدیمی‌تری نیست.'];else{at=i;msg=[`Rolled back to generation ${gens[i].n}.`,`به نسل ${gens[i].n} برگشتی.`]}show()};
+    b.onclick=()=>{at=i;msg=g.bad?`Generation ${g.n} is broken. Roll back.`:`Booted generation ${g.n}.`;show()};return b}));$('#gmsg').textContent=tr(msg)};
+  $('#upd').onclick=()=>{if(gens[at].bad)msg='Roll back before updating.';else{const n=gens.at(-1).n+1;gens.push({n});if(gens.length>4)gens.shift();at=gens.length-1;msg=`Generation ${n} is running.`}show()};
+  $('#brk').onclick=()=>{gens[at].bad=true;msg=`Generation ${gens[at].n} is broken. Your files are untouched.`;show()};
+  $('#back').onclick=()=>{const i=gens.findLastIndex((g,j)=>!g.bad&&j<at);if(i<0)msg='No older healthy generation.';else{at=i;msg=`Rolled back to generation ${gens[i].n}.`}show()};
   redraw.push(show);show();
 }
 
@@ -99,7 +99,7 @@ if($('#gens')){
 const tasks=[['Debian 13 rootfs bootstrap script',1],['Separate Debian and Percent package manifests',1],['Release metadata for Astraea 0.1',1],['Shell syntax and manifest validation',1],['Release identity cross-check',1],['Locale and resolver setup',1],['Kernel script rejects missing config options',1],['Kernel checksums and provenance',1],['Rootfs validation script',1],['Kernel build script and CI workflow',1],['Architecture documents',1],['Reproducible rootfs build on CI',0],['Verified kernel package build',0],['Boot tests on VMs and hardware',0]];
 const goal=Math.round(tasks.filter(x=>x[1]).length/tasks.length*100);
 if($('#pct'))new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();let v=calm?goal:0;(function up(){$('#pct').textContent=v+'%';if(v++<goal)setTimeout(up,16)})()}).observe($('#pct'));
-if($('#cells'))tasks.forEach(([n,d])=>{const b=el('button',d?'done':'');b.append(icon(d?'check':'circle'));b.setAttribute('aria-label',n);b.onclick=()=>$('#task').textContent=n+': '+(d?tr('done','انجام شده'):tr('not yet','هنوز نه'));$('#cells').append(b)});
+if($('#cells'))tasks.forEach(([n,d])=>{const b=el('button',d?'done':'');b.append(icon(d?'check':'circle'));b.setAttribute('aria-label',n);b.onclick=()=>$('#task').textContent=n+': '+(d?tr('done'):tr('not yet'));$('#cells').append(b)});
 
 /* versions: release letters */
 if($('#chan')){
