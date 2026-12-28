@@ -28,7 +28,7 @@ def page(file,title,body):
 <title>{title}</title>
 <meta name="description" content="Percent Linux 0.1 Astraea, a Debian 13 based Linux distribution in early development.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=20261228-6">
+<link rel="stylesheet" href="style.css?v=20261228-7">
 </head>
 <body data-page="{file[:-5]}">
 <header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
@@ -153,9 +153,9 @@ page('download.html','Get Percent | Percent Linux',f"""
   {t('h1','Get Percent','Get Percent')}
   {lead('Astraea 0.1 is a reproducible root-filesystem milestone. It is not a bootable ISO or an installer yet.','Astraea 0.1 is a reproducible root-filesystem milestone. It is not a bootable ISO or an installer yet.')}
   <div class="status-grid">
-    <article><span class="status-label">AVAILABLE</span>{t('h2','Build a root filesystem','Build a root filesystem')}<p>Debian 13 Trixie base, configured with Percent identity and build metadata.</p><a class="btn" href="#rootfs">Build the rootfs</a></article>
-    <article><span class="status-label status-pending">NOT PUBLISHED</span>{t('h2','Bootable image','Bootable image')}<p>No installable ISO or USB image has been released.</p></article>
-    <article><span class="status-label status-pending">IN DEVELOPMENT</span>{t('h2','Installer','Installer')}<p>The terminal installer is planned, but is not ready to install a system.</p></article>
+    <article><span class="status-label" data-i18n="ROOTFS AVAILABLE">ROOTFS AVAILABLE</span>{t('h2','Build a root filesystem','Build a root filesystem')}<p data-i18n="Debian 13 Trixie base, configured with Percent identity and build metadata.">Debian 13 Trixie base, configured with Percent identity and build metadata.</p><a class="btn" href="#rootfs" data-i18n="Build the rootfs">Build the rootfs</a></article>
+    <article><span class="status-label status-pending">NOT PUBLISHED</span>{t('h2','Bootable image','Bootable image')}<p data-i18n="No installable ISO or USB image has been released.">No installable ISO or USB image has been released.</p></article>
+    <article><span class="status-label status-pending">IN DEVELOPMENT</span>{t('h2','Installer','Installer')}<p data-i18n="The terminal installer is planned, but is not ready to install a system.">The terminal installer is planned, but is not ready to install a system.</p></article>
   </div>
 </section>
 <section id="rootfs">
@@ -168,15 +168,15 @@ make check
 make rootfs
 make validate</pre></div>
   <p class="small">The result is written to <code>build/rootfs</code>. It is a root filesystem, not a bootable installer. Review the build guide before using the output.</p>
-  <a class="btn-outline" href="https://github.com/irahax/percent-linux/blob/main/docs/BUILD.md">Read the build guide</a>
+  <a class="btn-outline" href="https://github.com/irahax/percent-linux/blob/main/docs/BUILD.md" data-i18n="Read the build guide">Read the build guide</a>
 </section>
 <section>
   {t('h2','What is included','What is included')}
   <div class="feature-list">
-    <p>Debian 13 Trixie base with separate Debian and Percent package manifests.</p>
-    <p>Percent release identity and initial system configuration.</p>
-    <p>Rootfs validation, package inventory, checksums and build provenance metadata.</p>
-    <p>Debian's kernel remains the boot fallback while the Percent kernel is being validated.</p>
+    <p data-i18n="Debian 13 Trixie base with separate Debian and Percent package manifests.">Debian 13 Trixie base with separate Debian and Percent package manifests.</p>
+    <p data-i18n="Percent release identity and initial system configuration.">Percent release identity and initial system configuration.</p>
+    <p data-i18n="Rootfs validation, package inventory, checksums and build provenance metadata.">Rootfs validation, package inventory, checksums and build provenance metadata.</p>
+    <p data-i18n="Debian's kernel remains the boot fallback while the Percent kernel is being validated.">Debian's kernel remains the boot fallback while the Percent kernel is being validated.</p>
   </div>
 </section>
 """)
@@ -193,7 +193,7 @@ doc_links=[
 ('docs/DESKTOP-ARCHITECTURE.md','Desktop architecture','%Shell and the separate compositor adapter plan.'),
 ('docs/IMPLEMENTATION-ROADMAP.md','Implementation roadmap','Completed baseline work, open release gates and next milestones.')
 ]
-doc_cards=''.join(f'<a class="doc-card" href="https://github.com/irahax/percent-linux/blob/main/{path}"><span>{title}</span><p>{desc}</p><small>Open document</small></a>' for path,title,desc in doc_links)
+doc_cards=''.join(f'<a class="doc-card" href="https://github.com/irahax/percent-linux/blob/main/{path}"><span data-i18n="{title}">{title}</span><p data-i18n="{desc}">{desc}</p><small data-i18n="Open document">Open document</small></a>' for path,title,desc in doc_links)
 page('docs.html','Documentation | Percent Linux',f"""
 <section class="top">
   {t('h1','Documentation','Documentation')}
@@ -208,14 +208,14 @@ page('changelog.html','Changelog | Percent Linux',f"""
   {t('h1','Changelog','Changelog')}
   {lead('Astraea 0.1 is the first reproducible bootstrap milestone. It is still under active development and is not a bootable release.','Astraea 0.1 is the first reproducible bootstrap milestone. It is still under active development and is not a bootable release.')}
   <div class="now"><strong dir="ltr">0.1 Astraea</strong><p>Debian 13 Trixie root-filesystem bootstrap and Percent release identity.</p></div>
-  <h2>Implemented baseline</h2>
+  <h2 data-i18n="Implemented baseline">Implemented baseline</h2>
   <div class="feature-list">
     <p>Debian 13 rootfs bootstrap and separate Debian/Percent package manifests.</p>
     <p>Release metadata, shell and manifest validation, and rootfs validation.</p>
     <p>Kernel build script with configuration checks and build provenance output.</p>
     <p>Architecture documentation for Aqua, updates, rollback, desktop and app selection.</p>
   </div>
-  <h2>Still required before a bootable release</h2>
+  <h2 data-i18n="Still required before a bootable release">Still required before a bootable release</h2>
   <div class="feature-list">
     <p>Passing full CI rootfs build and artifact validation.</p>
     <p>Verified kernel package build, package inspection and initramfs checks.</p>
@@ -233,7 +233,7 @@ page('verify.html','Verify downloads | Percent Linux',f"""
   {lead('There is no public ISO or install image to verify yet. This page will list artifact hashes and signature information when release images are published.','There is no public ISO or install image to verify yet. This page will list artifact hashes and signature information when release images are published.')}
   <div class="showroom-empty">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
-    <h2>No release artifacts published</h2>
+    <h2 data-i18n="No release artifacts published">No release artifacts published</h2>
     <p>Do not treat a locally built root filesystem as an official bootable image. Follow the build instructions and inspect the generated manifest and checksums.</p>
   </div>
 </section>
