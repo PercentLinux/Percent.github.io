@@ -214,3 +214,75 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:4px}
  .feats div:nth-child(3),.feats div:nth-child(4){border-bottom:0}
 }
 @media(max-width:420px){.hero-editorial h1{font-size:clamp(3.8rem,16vw,4.6rem)}.hero-art figcaption{font-size:.58rem}}
+
+/* Hero refinement: image-led editorial composition */
+.hero-editorial{
+  position:relative;
+  isolation:isolate;
+  max-width:1440px;
+  grid-template-columns:minmax(0,1.02fr) minmax(340px,.98fr);
+  gap:clamp(34px,5.5vw,84px);
+  padding-top:clamp(70px,9vw,132px);
+  padding-bottom:clamp(68px,8vw,112px);
+}
+.hero-editorial:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0 0 8%;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 78% 46%,rgba(232,220,200,.055),transparent 52%);
+}
+.hero-editorial h1{
+  font-size:clamp(5.4rem,10.8vw,10.4rem);
+  line-height:.82;
+  letter-spacing:-.085em;
+  margin-bottom:26px;
+}
+.hero-version{
+  font-size:clamp(1rem,1.7vw,1.35rem);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  margin-top:22px;
+}
+.hero-art{
+  position:relative;
+  overflow:hidden;
+  background:#100e0b;
+}
+.hero-art:after{
+  content:"";
+  position:absolute;
+  inset:0 0 30px;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,6,6,.02) 55%,rgba(7,6,6,.24));
+  mix-blend-mode:multiply;
+}
+.hero-art #mosaic{
+  aspect-ratio:4/5;
+  max-height:760px;
+  object-fit:cover;
+  filter:grayscale(1) sepia(.18) contrast(1.08);
+}
+.hero-art figcaption{
+  position:relative;
+  z-index:1;
+  min-height:34px;
+  align-items:center;
+  text-transform:uppercase;
+}
+.hero-editorial .hero-copy{padding-block:10px}
+.hero-editorial .lead{max-width:34ch}
+.hero-meta{max-width:520px}
+@media(max-width:760px){
+  .hero-editorial{gap:30px;padding-top:48px;padding-bottom:48px}
+  .hero-editorial h1{font-size:clamp(4.5rem,17vw,7.2rem);line-height:.86}
+  .hero-art #mosaic{aspect-ratio:5/4;max-height:none}
+  .hero-art:after{inset:0 0 30px}
+  .hero-editorial .hero-copy{padding:0}
+}
+@media(max-width:420px){
+  .hero-editorial h1{font-size:clamp(3.8rem,16vw,4.65rem)}
+  .hero-editorial .row{gap:8px}
+  .hero-editorial .btn{padding-inline:16px}
+}
