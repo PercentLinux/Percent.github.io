@@ -6,6 +6,13 @@ const icon=name=>{const s=document.createElementNS(svgNS,'svg');s.setAttribute('
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 const translations={
 de:{
+"Copy":"Kopieren",
+"Copied":"Kopiert",
+"Selected":"Ausgewählt",
+"done":"erledigt",
+"not yet":"noch nicht",
+"Type help to start.":"Gib help ein, um zu beginnen.",
+"No screenshots have been published yet. The showroom will open when the first complete desktop capture is ready.":"Es wurden noch keine Screenshots veröffentlicht. Die Galerie öffnet, sobald die erste vollständige Desktop-Aufnahme bereitsteht.",
 "Showroom":"Einblicke","Apps":"Apps","Versions":"Versionen","More":"Mehr",
 "A Debian based distribution that stays in your hands. Patience is a virtue, and this one is still being built.":"Eine Debian-basierte Distribution, bei der du die Kontrolle behältst. Geduld ist eine Tugend – und dieses System ist noch im Aufbau.",
 "Get Percent":"Percent beziehen","Look inside":"Einblick erhalten","Touch a tile. Click to shuffle.":"Berühre ein Feld. Klicke, um die Kacheln neu anzuordnen.",
@@ -21,6 +28,13 @@ de:{
 "Unstable":"Instabil","early, less tested":"früh, weniger getestet","Testing":"Testversion","a candidate being validated":"ein Kandidat in der Prüfung","Stable":"Stabil","validated":"geprüft","New":"Neu","substantial changes":"größere Änderungen","LTS":"LTS","long maintenance":"langfristige Pflege","Mini":"Mini","a small set of changes":"ein begrenzter Umfang an Änderungen","Best":"Best","a curated set of features":"eine zusammengestellte Funktionsauswahl","Popular":"Beliebt","commonly requested choices":"häufig gewünschte Auswahl"
 },
 es:{
+"Copy":"Copiar",
+"Copied":"Copiado",
+"Selected":"Seleccionado",
+"done":"hecho",
+"not yet":"pendiente",
+"Type help to start.":"Escribe help para comenzar.",
+"No screenshots have been published yet. The showroom will open when the first complete desktop capture is ready.":"Todavía no se han publicado capturas. La galería se abrirá cuando esté lista la primera captura completa del escritorio.",
 "Showroom":"Galería","Apps":"Aplicaciones","Versions":"Versiones","More":"Más",
 "A Debian based distribution that stays in your hands. Patience is a virtue, and this one is still being built.":"Una distribución basada en Debian que te da el control. La paciencia es una virtud y este proyecto aún está en desarrollo.",
 "Get Percent":"Obtener Percent","Look inside":"Explorar","Touch a tile. Click to shuffle.":"Toca una pieza. Haz clic para mezclarlas.",
@@ -36,6 +50,13 @@ es:{
 "Unstable":"Inestable","early, less tested":"temprano, menos probado","Testing":"Pruebas","a candidate being validated":"una versión candidata en validación","Stable":"Estable","validated":"validado","New":"Nuevo","substantial changes":"cambios importantes","LTS":"LTS","long maintenance":"mantenimiento prolongado","Mini":"Mini","a small set of changes":"un conjunto limitado de cambios","Best":"Best","a selection of curated features":"una selección de funciones","Popular":"Popular","commonly requested choices":"opciones solicitadas con frecuencia"
 },
 fr:{
+"Copy":"Copier",
+"Copied":"Copié",
+"Selected":"Sélectionné",
+"done":"terminé",
+"not yet":"pas encore",
+"Type help to start.":"Saisissez help pour commencer.",
+"No screenshots have been published yet. The showroom will open when the first complete desktop capture is ready.":"Aucune capture d'écran n'a encore été publiée. La galerie ouvrira lorsque la première capture complète du bureau sera prête.",
 "Showroom":"Galerie","Apps":"Applications","Versions":"Versions","More":"Plus",
 "A Debian based distribution that stays in your hands. Patience is a virtue, and this one is still being built.":"Une distribution basée sur Debian qui vous laisse le contrôle. La patience est une vertu, et ce système est encore en développement.",
 "Get Percent":"Obtenir Percent","Look inside":"Découvrir","Touch a tile. Click to shuffle.":"Touchez une tuile. Cliquez pour les mélanger.",
@@ -51,6 +72,13 @@ fr:{
 "Unstable":"Instable","early, less tested":"précoce, moins testé","Testing":"Test","a candidate being validated":"une version candidate en validation","Stable":"Stable","validated":"validé","New":"Nouveau","substantial changes":"changements importants","LTS":"LTS","long maintenance":"maintenance à long terme","Mini":"Mini","a small set of changes":"un ensemble limité de changements","Best":"Best","a curated set of features":"une sélection de fonctionnalités","Popular":"Populaire","commonly requested choices":"choix fréquemment demandés"
 },
 "pt-BR":{
+"Copy":"Copiar",
+"Copied":"Copiado",
+"Selected":"Selecionado",
+"done":"concluído",
+"not yet":"ainda não",
+"Type help to start.":"Digite help para começar.",
+"No screenshots have been published yet. The showroom will open when the first complete desktop capture is ready.":"Nenhuma captura de tela foi publicada ainda. A galeria será aberta quando a primeira captura completa do desktop estiver pronta.",
 "Showroom":"Galeria","Apps":"Aplicativos","Versions":"Versões","More":"Mais",
 "A Debian based distribution that stays in your hands. Patience is a virtue, and this one is still being built.":"Uma distribuição baseada no Debian que deixa o controle nas suas mãos. A paciência é uma virtude, e este sistema ainda está em desenvolvimento.",
 "Get Percent":"Obter Percent","Look inside":"Conheça por dentro","Touch a tile. Click to shuffle.":"Toque em um bloco. Clique para embaralhar.",
