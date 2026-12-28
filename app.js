@@ -6,6 +6,8 @@ const icon=name=>{const s=document.createElementNS(svgNS,'svg');s.setAttribute('
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 const translations={
 de:{
+"Build the root filesystem":"Root-Dateisystem erstellen",
+"Develop with Percent":"Mit Percent entwickeln",
 "Copy":"Kopieren",
 "Copied":"Kopiert",
 "Selected":"Ausgewählt",
@@ -35,6 +37,8 @@ de:{
 "Unstable":"Instabil","early, less tested":"früh, weniger getestet","Testing":"Testversion","a candidate being validated":"ein Kandidat in der Prüfung","Stable":"Stabil","validated":"geprüft","New":"Neu","substantial changes":"größere Änderungen","LTS":"LTS","long maintenance":"langfristige Pflege","Mini":"Mini","a small set of changes":"ein begrenzter Umfang an Änderungen","Best":"Best","a curated set of features":"eine zusammengestellte Funktionsauswahl","Popular":"Beliebt","commonly requested choices":"häufig gewünschte Auswahl"
 },
 es:{
+"Build the root filesystem":"Crear el sistema de archivos raíz",
+"Develop with Percent":"Desarrollar con Percent",
 "Copy":"Copiar",
 "Copied":"Copiado",
 "Selected":"Seleccionado",
@@ -64,6 +68,8 @@ es:{
 "Unstable":"Inestable","early, less tested":"temprano, menos probado","Testing":"Pruebas","a candidate being validated":"una versión candidata en validación","Stable":"Estable","validated":"validado","New":"Nuevo","substantial changes":"cambios importantes","LTS":"LTS","long maintenance":"mantenimiento prolongado","Mini":"Mini","a small set of changes":"un conjunto limitado de cambios","Best":"Best","a selection of curated features":"una selección de funciones","Popular":"Popular","commonly requested choices":"opciones solicitadas con frecuencia"
 },
 fr:{
+"Build the root filesystem":"Construire le système de fichiers racine",
+"Develop with Percent":"Développer avec Percent",
 "Copy":"Copier",
 "Copied":"Copié",
 "Selected":"Sélectionné",
@@ -93,6 +99,8 @@ fr:{
 "Unstable":"Instable","early, less tested":"précoce, moins testé","Testing":"Test","a candidate being validated":"une version candidate en validation","Stable":"Stable","validated":"validé","New":"Nouveau","substantial changes":"changements importants","LTS":"LTS","long maintenance":"maintenance à long terme","Mini":"Mini","a small set of changes":"un ensemble limité de changements","Best":"Best","a curated set of features":"une sélection de fonctionnalités","Popular":"Populaire","commonly requested choices":"choix fréquemment demandés"
 },
 "pt-BR":{
+"Build the root filesystem":"Criar o sistema de arquivos raiz",
+"Develop with Percent":"Desenvolver com Percent",
 "Copy":"Copiar",
 "Copied":"Copiado",
 "Selected":"Selecionado",
