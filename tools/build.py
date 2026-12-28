@@ -27,7 +27,7 @@ def page(file,title,body):
 <title>{title}</title>
 <meta name="description" content="Percent Linux 0.1 Astraea, a Debian 13 based Linux distribution in early development.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=20261228-3">
+<link rel="stylesheet" href="style.css?v=20261228-4">
 </head>
 <body data-page="{file[:-5]}">
 <header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
@@ -36,8 +36,8 @@ def page(file,title,body):
 {body}
 </main>
 {foot}
-<script src="photo.js?v=20261228-3"></script>
-<script src="app.js?v=20261228-3"></script>
+<script src="photo.js?v=20261228-4"></script>
+<script src="app.js?v=20261228-4"></script>
 </body>
 </html>
 '''
