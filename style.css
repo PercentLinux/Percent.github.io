@@ -401,5 +401,5 @@ body:has(.ryoku-hero) .nav nav>a,body:has(.ryoku-hero) .nav-more>summary{color:v
 /* Footer artwork: full image with a dark fade at its upper edge */
 footer .foot-visual{position:relative;isolation:isolate;width:100%;margin-top:40px;overflow:hidden;background:#000;line-height:0}
 footer .foot-visual::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:34%;pointer-events:none;background:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.94) 18%,rgba(0,0,0,.68) 52%,rgba(0,0,0,0) 100%)}
-footer .foot-image{display:block;width:100%;height:auto;aspect-ratio:1536/1144;object-fit:cover;object-position:center;filter:grayscale(1)}
+footer .foot-image{display:block;width:100%;height:auto;aspect-ratio:1536/1144;object-fit:cover;object-position:center;filter:grayscale(1) sepia(.48) saturate(.82) hue-rotate(337deg) brightness(.92) contrast(1.06)}
 @media(max-width:700px){footer .foot-visual{margin-top:28px}footer .foot-visual::before{height:28%}}
