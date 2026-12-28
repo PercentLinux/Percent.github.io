@@ -153,10 +153,11 @@ footer{padding-top:60px;border-top:2px solid var(--line)}
 .btn:active,.btn-outline:active,.text:active{transform:translateY(1px)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline-offset:4px}
 @media(max-width:760px){
-  .nav{gap:12px}
-  .nav nav{order:3;flex-basis:100%;width:100%;gap:18px;overflow-x:auto;overflow-y:visible;scrollbar-width:none;padding-bottom:2px}
+  .nav{flex-wrap:nowrap;gap:12px;min-width:0}
+  .brand{flex:0 0 auto}
+  .nav nav{order:0;flex:1 1 auto;flex-basis:0;width:auto;min-width:0;gap:14px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:2px 0;white-space:nowrap}
   .nav nav::-webkit-scrollbar{display:none}
-  .language-globe{margin-inline-start:auto}
+  .nav-more{flex:0 0 auto}
   .nav-more>summary{padding:7px 0}
   .nav-menu{right:0;left:auto}
   .art-section{padding-top:42px;padding-bottom:58px}
