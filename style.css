@@ -20,9 +20,9 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--sage);outline-offset:3px}.icon{display:inline-block;width:1em;height:1em;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.icon-button{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:0}
 [hidden]{display:none!important}
 html[dir=rtl] :is(h1,h2,h3){font-weight:800}html[dir=rtl] h1:not([dir]){font-size:clamp(2.6rem,9vw,5rem)}
-.nav{display:flex;align-items:center;gap:28px;padding:16px 5vw;border-bottom:2px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600}
-.nav nav{display:flex;gap:26px;flex:1}.nav nav a{text-decoration:none}.nav nav a:hover,.nav [aria-current]{background:var(--sage);color:var(--bg)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 5vw;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:600}
+.nav nav{display:flex;justify-content:flex-end;gap:0;flex:1}.nav nav a{text-decoration:none}.nav nav a:hover,.nav [aria-current]{background:var(--sage);color:var(--bg)}
 .language{min-height:40px;min-width:132px;padding:8px 34px 8px 12px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--sage);font:500 .9rem Sans,Fa,sans-serif;cursor:pointer}.language:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
 section{max-width:1200px;margin:auto;padding:72px 5vw}
 .lead{max-width:40ch;font-size:clamp(1.05rem,2.2vw,1.3rem);margin-bottom:30px;color:var(--sage)}
@@ -126,7 +126,7 @@ footer{padding-top:60px;border-top:2px solid var(--line)}
 .faq-list details p{max-width:72ch;color:var(--mute);padding:0 36px 20px 2px}
 
 /* Quiet controls: the globe and More stay borderless */
-.nav-more>summary{border:0!important;background:transparent;padding:7px 0;min-height:40px}
+.nav-more>summary{border:0!important;background:transparent;padding:6px 0 6px 8px;min-height:36px}
 .nav-more>summary:hover{color:var(--sage);background:transparent}
 .nav-menu{animation:menu-in .18s ease-out both;transform-origin:top right}
 .language-globe{position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;margin-inline-start:auto;color:var(--sage);cursor:pointer;border:0;background:transparent}
