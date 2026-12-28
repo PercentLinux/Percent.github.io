@@ -300,3 +300,100 @@ body:has(.ryoku-hero) .nav nav>a,body:has(.ryoku-hero) .nav-more>summary{color:v
 .btn,.btn-outline,.text,button{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
 /* Keep compact utility controls square and fully clickable */
 #cells button,#ws button,.strip button,#apps button,.langs button,.icon-button{clip-path:none}
+
+
+/* Mobile layout repair for the generation demo and its controls.
+   Keep the existing asymmetric cut shape; constrain the layout, not the artwork. */
+@media (max-width: 760px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  main, footer, section {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .gens {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .gens > .gen {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 14px 12px;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .gens > .gen b {
+    font-size: clamp(2.7rem, 11vw, 3.4rem);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .row > * {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 48px;
+    margin: 0;
+    padding: 10px 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .cmd, .term, .status-grid, .doc-grid, .project-grid, .security-grid {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .row > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Preserve the same cut geometry while scaling its corner size gently on phones. */
+@media (max-width: 420px) {
+  :root { --cut: 8px; }
+  .btn, .btn-outline, .text, button {
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--cut)) 0,
+      100% var(--cut),
+      100% 100%,
+      var(--cut) 100%,
+      0 calc(100% - var(--cut))
+    );
+  }
+  #cells button, #ws button, .strip button, #apps button, .langs button, .icon-button {
+    clip-path: none;
+  }
+}
