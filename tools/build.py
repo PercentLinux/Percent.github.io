@@ -9,12 +9,13 @@ LANG='<div class="langs"><button data-lang="en">English</button><button data-lan
 
 def page(file,title,body):
     nav=''.join(t('a',en,fa,f'href="{h}"'+(' aria-current="page"' if h==file else '')) for h,en,fa in NAV)
+    foot_image = '' if file == 'showroom.html' else '<canvas class="photo foot" data-src="assets/photos/abbey.jpg" aria-hidden="true"></canvas>'
     def col(h,hf,items): return '<div>'+t('h3',h,hf)+''.join(t('a',en,fa,f'href="{u}"') for u,en,fa in items)+'</div>'
     foot=('<footer id="index"><div class="cols">'
       +col('Percent','Percent',NAV)
       +col('Build','ساخت',[(CODE,'Source','سورس'),(CODE+'/tree/main/docs','Documentation','مستندات'),(PUR,'PUR recipes','دستورهای PUR'),('index.html#get','Build a rootfs','ساخت rootfs')])
       +col('Talk','گفتگو',[(ORG,'GitHub','GitHub'),(ISSUES,'Report a problem','گزارش مشکل')])
-      +'</div><canvas class="photo foot" data-src="assets/photos/abbey.jpg" aria-hidden="true"></canvas><div class="fine">'
+      +'</div>'+foot_image+'<div class="fine">'
       +t('p','Percent 2026, MIT','Percent 2026، پروانه MIT')
       +t('p','Photos are dithered in your browser. <a href="CREDITS.md">Image credits</a>','عکس‌ها در مرورگر تو dither می‌شوند.')
       +LANG+'</div></footer>')
@@ -26,17 +27,17 @@ def page(file,title,body):
 <title>{title}</title>
 <meta name="description" content="Percent Linux 0.1 Astraea, a Debian 13 based Linux distribution in early development.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261228-3">
 </head>
 <body data-page="{file[:-5]}">
 <header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
-<nav>{nav}{t('a','More','بیشتر','href="#index"')}</nav><button class="globe" id="globe" aria-label="Change language">⊕</button></header>
+<nav>{nav}{t('a','More','بیشتر','href="#index"')}</nav><button class="globe" id="globe" aria-label="Change language"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></button></header>
 <main>
 {body}
 </main>
 {foot}
-<script src="photo.js"></script>
-<script src="app.js"></script>
+<script src="photo.js?v=20261228-3"></script>
+<script src="app.js?v=20261228-3"></script>
 </body>
 </html>
 '''
@@ -62,7 +63,7 @@ page('index.html','Percent Linux 0.1 Astraea',f"""
     {lead('A Debian based distribution that stays in your hands. Patience is a virtue, and this one is still being built.','توزیعی بر پایه Debian که اختیارش با توست. صبر فضیلت است، و این یکی هنوز در حال ساخت است.')}
     <div class="row">{t('a','Get Percent','Percent را بگیر','class="btn" href="#get"')}{t('a','Look inside','داخلش را ببین','class="text" href="showroom.html"')}</div>
   </div>
-  <figure><canvas id="mosaic" data-src="assets/photos/abbey.jpg" role="img" aria-label="A ruined abbey in green mosaic dithering"></canvas>{t('figcaption','Touch a tile. Click to shuffle.','روی کاشی‌ها دست بکش. کلیک کن تا به هم بریزند.')}</figure>
+  <figure><canvas id="mosaic" data-src="assets/photos/abbey.jpg" role="img" aria-label="A ruined abbey in warm monochrome mosaic dithering"></canvas>{t('figcaption','Touch a tile. Click to shuffle.','روی کاشی‌ها دست بکش. کلیک کن تا به هم بریزند.')}</figure>
 </section>
 <canvas class="dither" aria-hidden="true"></canvas>
 <section><div class="feats">{feats}</div></section>
@@ -95,23 +96,21 @@ make check && make rootfs && make validate</pre><button class="text" id="copy">C
   <p id="gmsg" class="small" aria-live="polite"></p>
 </section>""")
 
-# ---------- showroom: a viewer with a filmstrip
-SHOTS=[('hero','The desktop','دسکتاپ'),('panels','Widgets and panels','ویجت‌ها و پنل‌ها'),('island-details','Inside the island','داخل island'),('launcher-and-dock','Launcher and dock','اجراکننده و داک'),('notes-and-tasks','Notes and tasks','یادداشت و کارها'),('settings','Settings','تنظیمات'),('liquid-glass','Three surfaces','سه جور سطح'),('lock-and-login','Lock and login','قفل و ورود')]
-strip=''.join(f'<button data-i="{i}" data-en="{en}" data-fa="{fa}" data-img="assets/shots/{n}.jpg" aria-label="{en}"><img src="assets/shots/{n}.jpg" alt="" loading="lazy"></button>' for i,(n,en,fa) in enumerate(SHOTS))
+# ---------- showroom: screenshots are not published yet
 page('showroom.html','Showroom | Percent',f"""
 <section class="top">
   {t('h1','Showroom','نمایشگاه')}
-  {lead('Screenshots from the %Shell repository. %Shell builds on Impasto, and it is not yet packaged for Percent.','اسکرین‌شات‌های مخزن %Shell. پایه‌اش Impasto است و هنوز برای Percent بسته‌بندی نشده.')}
-  <div class="viewer" dir="ltr">
-    <canvas class="photo" id="view" data-src="assets/shots/hero.jpg" data-clear role="img" aria-label="%Shell screenshot" tabindex="0"></canvas>
-    <div class="row vbar"><button class="btn" id="prev" aria-label="Previous">&lt;</button><span id="cap"></span><button class="btn" id="next" aria-label="Next">&gt;</button></div>
-    <div class="strip" id="strip">{strip}</div>
+  {lead('No official screenshots have been released yet. The showroom will be updated when images are ready.','هنوز هیچ اسکرین‌شات رسمی منتشر نشده. وقتی تصاویر آماده و منتشر شوند، این بخش به‌روزرسانی می‌شود.')}
+  <div class="showroom-empty" role="status">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h-4l-2 3H4v12h16v-8M16 5h.01M3 3l18 18"/><circle cx="12" cy="13" r="3"/></svg>
+    {t('h2','No screenshots yet','هنوز تصویری منتشر نشده')}
+    {t('p','Official screenshots will appear here after they are released.','اسکرین‌شات‌های رسمی پس از انتشار در اینجا قرار می‌گیرند.')}
   </div>
 </section>
 <canvas class="dither" aria-hidden="true"></canvas>
 <section>
   {t('h2','Try a workspace','یک ورک‌اسپیس امتحان کن')}
-  {lead('Open windows, close them and switch workspaces. This part is a web simulation.','پنجره باز کن، ببند و ورک‌اسپیس عوض کن. این بخش شبیه‌سازی وب است.')}
+  {lead('Open windows, close them and switch workspaces. This part is a web simulation, not a screenshot.','پنجره باز کن، ببند و ورک‌اسپیس عوض کن. این بخش یک شبیه‌سازی وب است، نه اسکرین‌شات.')}
   <div class="screen" dir="ltr">
     <div class="bar"><button id="launch" aria-label="Open a window">%</button><div id="ws"></div><button id="flt">float</button><span id="clock"></span></div>
     <div id="desk"></div><div id="apps" hidden></div>
@@ -127,7 +126,7 @@ cards=''.join(f'<article class="app">{photo(a,n)}<div><h3 dir="ltr">{n}</h3>{t("
 page('apps.html','Apps | Percent',f"""
 <section class="top">
   {t('h1','Apps','برنامه‌ها')}
-  {lead('The pieces that make Percent its own, and how far along each one is. Tap a picture to see it in colour.','تکه‌هایی که Percent را Percent می‌کنند، و اینکه هرکدام کجای راه است. روی عکس بزن تا رنگی شود.')}
+  {lead('The pieces that make Percent its own, and how far along each one is. Tap an image to reveal it in black and white.','تکه‌هایی که Percent را Percent می‌کنند و اینکه هرکدام کجای راه است. با لمس تصویر، نسخه سیاه‌وسفید آن را ببین.')}
   <div class="apps-list">{cards}</div>
 </section>
 <section id="aqua">
