@@ -5,7 +5,7 @@ PUR='https://github.com/IrahaX/Percent-User-Repo'; ISSUES=ORG+'/Percent.github.i
 
 def t(tag,en,fa,attrs=''): return f'<{tag} {attrs} data-i18n="{escape(en)}">{en}</{tag}>'
 NAV=[('download.html','Get Percent','Get Percent'),('apps.html','Apps','Apps'),('showroom.html','Showroom','Showroom')]
-MORE=[('versions.html','Versions','Versions'),('docs.html','Docs','Docs'),('changelog.html','Changelog','Changelog'),('verify.html','Verify downloads','Verify downloads'),('develop.html','Develop','Develop')]
+MORE=[('versions.html','Versions','Versions'),('docs.html','Docs','Docs'),('changelog.html','Changelog','Changelog'),('verify.html','Verify downloads','Verify downloads'),('security.html','Security','Security'),('faq.html','FAQ','FAQ'),('support.html','Support','Support'),('develop.html','Develop','Develop')]
 LANG_SWITCH='<label class="sr-only" for="language">Language</label><select class="language" id="language" aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt-BR">Português (Brasil)</option></select>'
 
 def page(file,title,body):
@@ -15,8 +15,8 @@ def page(file,title,body):
     def col(h,items): return '<div>'+t('h3',h,h)+''.join(t('a',en,en,f'href="{u}"') for u,en in items)+'</div>'
     foot=('<footer id="index"><div class="cols">'
       +col('Explore',[('index.html','Home'),('download.html','Get Percent'),('apps.html','Apps'),('showroom.html','Showroom'),('versions.html','Versions')])
-      +col('Learn',[('docs.html','Documentation'),('changelog.html','Changelog'),('verify.html','Verify downloads'),('https://github.com/irahax/percent-linux/tree/main/docs','Source documentation')])
-      +col('Develop',[('develop.html','Contribute'),('https://github.com/irahax/percent-linux','Percent Linux source'),('https://github.com/irahax/Aqua','Aqua source'),('https://github.com/irahax/percent-shell','%Shell source'),('https://github.com/irahax/Percent-User-Repo','PUR recipes'),('https://github.com/PercentLinux/Percent.github.io/issues','Report a problem')])
+      +col('Learn',[('docs.html','Documentation'),('changelog.html','Changelog'),('verify.html','Verify downloads'),('security.html','Security'),('faq.html','FAQ'),('https://github.com/irahax/percent-linux/tree/main/docs','Source documentation')])
+      +col('Develop',[('develop.html','Contribute'),('support.html','Support'),('https://github.com/irahax/percent-linux','Percent Linux source'),('https://github.com/irahax/Aqua','Aqua source'),('https://github.com/irahax/percent-shell','%Shell source'),('https://github.com/irahax/Percent-User-Repo','PUR recipes'),('https://github.com/PercentLinux/Percent.github.io/issues','Report a problem')])
       +'</div>'+foot_image+'<div class="fine">'
       +t('p','Percent 2026, MIT','Percent 2026, MIT')
       +'</div></footer>')
@@ -28,7 +28,7 @@ def page(file,title,body):
 <title>{title}</title>
 <meta name="description" content="Percent Linux 0.1 Astraea, a Debian 13 based Linux distribution in early development.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=20261228-7">
+<link rel="stylesheet" href="style.css?v=20261228-8">
 </head>
 <body data-page="{file[:-5]}">
 <header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
@@ -38,7 +38,7 @@ def page(file,title,body):
 </main>
 {foot}
 <script src="photo.js?v=20261228-6"></script>
-<script src="app.js?v=20261228-7"></script>
+<script src="app.js?v=20261228-8"></script>
 </body>
 </html>
 '''
@@ -264,5 +264,70 @@ page('develop.html','Develop | Percent Linux',f"""
   {t('h2','Contributing','Contributing')}
   <p>Start with the implementation roadmap and the repository documentation. Use GitHub issues for reproducible bugs, proposed changes and missing documentation. For PUR, read the recipe format and security model before proposing a package recipe.</p>
   <div class="row"><a class="btn" href="https://github.com/irahax/percent-linux/issues">Report an issue</a><a class="btn-outline" href="https://github.com/irahax/Percent-User-Repo/blob/main/CONTRIBUTING.md">PUR contribution guide</a></div>
+</section>
+""")
+
+
+# ---------- security
+page('security.html','Security | Percent Linux',f"""
+<section class="top">
+  {t('h1','Security','Security')}
+  {lead('Percent follows a trust-first design. The current bootstrap is deliberately smaller than the full security model planned for a bootable release.','Percent follows a trust-first design. The current bootstrap is deliberately smaller than the full security model planned for a bootable release.')}
+  <div class="security-grid">
+    <article><span class="status-label" data-i18n="ENABLED IN THE BASE">ENABLED IN THE BASE</span>{t('h2','APT repository signatures','APT repository signatures')}<p data-i18n="APT signature verification is not disabled. Debian archive metadata and package authentication remain part of the trusted base system.">APT signature verification is not disabled. Debian archive metadata and package authentication remain part of the trusted base system.</p></article>
+    <article><span class="status-label" data-i18n="RECORDED BY THE BUILDER">RECORDED BY THE BUILDER</span>{t('h2','Build provenance','Build provenance')}<p data-i18n="The rootfs build records source and manifest hashes, a package lock, checksums and an SPDX 2.3 package inventory.">The rootfs build records source and manifest hashes, a package lock, checksums and an SPDX 2.3 package inventory.</p></article>
+    <article><span class="status-label status-pending" data-i18n="VALIDATION REQUIRED">VALIDATION REQUIRED</span>{t('h2','Kernel integrity','Kernel integrity')}<p data-i18n="The Percent kernel is not yet the installed default. Debian's kernel remains the fallback until package inspection, initramfs checks and boot tests pass.">The Percent kernel is not yet the installed default. Debian's kernel remains the fallback until package inspection, initramfs checks and boot tests pass.</p></article>
+    <article><span class="status-label status-pending" data-i18n="NOT AVAILABLE YET">NOT AVAILABLE YET</span>{t('h2','Release signatures','Release signatures')}<p data-i18n="No official bootable ISO or signed install image has been published. The verification page will list checksums and signature details when release artifacts exist.">No official bootable ISO or signed install image has been published. The verification page will list checksums and signature details when release artifacts exist.</p></article>
+  </div>
+</section>
+<section>
+  {t('h2','PUR trust boundary','PUR trust boundary')}
+  <p class="lead" data-i18n="PUR recipes are build instructions, not trusted binary packages. Its validator checks metadata and paths; it does not execute community build scripts.">PUR recipes are build instructions, not trusted binary packages. Its validator checks metadata and paths; it does not execute community build scripts.</p>
+  <div class="feature-list">
+    <p data-i18n="Source archives must use HTTPS and a pinned SHA-256 checksum.">Source archives must use HTTPS and a pinned SHA-256 checksum.</p>
+    <p data-i18n="Recipe scripts are untrusted code and must only run in a disposable, restricted build environment.">Recipe scripts are untrusted code and must only run in a disposable, restricted build environment.</p>
+    <p data-i18n="A recipe does not become an installable package until a reviewed build and signed binary publication process exists.">A recipe does not become an installable package until a reviewed build and signed binary publication process exists.</p>
+    <p data-i18n="Never disable APT signature checks or run unreviewed package recipes as root.">Never disable APT signature checks or run unreviewed package recipes as root.</p>
+  </div>
+  <a class="btn-outline" href="https://github.com/irahax/Percent-User-Repo">Read the PUR security model</a>
+</section>
+""")
+
+# ---------- frequently asked questions
+page('faq.html','FAQ | Percent Linux',f"""
+<section class="top">
+  {t('h1','Frequently asked questions','Frequently asked questions')}
+  {lead('Astraea 0.1 is an early root-filesystem milestone. These answers distinguish what exists today from the longer-term design.','Astraea 0.1 is an early root-filesystem milestone. These answers distinguish what exists today from the longer-term design.')}
+  <div class="faq-list">
+    <details><summary data-i18n="Can I download and install Percent now?">Can I download and install Percent now?</summary><p data-i18n="There is no bootable ISO, USB image or ready installer yet. You can build the Debian-based root filesystem from a Debian 13 or compatible host.">There is no bootable ISO, USB image or ready installer yet. You can build the Debian-based root filesystem from a Debian 13 or compatible host.</p></details>
+    <details><summary data-i18n="Which kernel does Astraea use?">Which kernel does Astraea use?</summary><p data-i18n="The bootstrap currently installs Debian's kernel as a known-good fallback. The Percent kernel must pass package inspection, initramfs and BIOS/UEFI boot tests before it replaces that fallback.">The bootstrap currently installs Debian's kernel as a known-good fallback. The Percent kernel must pass package inspection, initramfs and BIOS/UEFI boot tests before it replaces that fallback.</p></details>
+    <details><summary data-i18n="Does Aqua already choose any version of every application?">Does Aqua already choose any version of every application?</summary><p data-i18n="Not yet. Aqua currently provides an APT/dpkg frontend with package and repository inspection, transaction previews and package holds. Cross-source per-application version policies are still in development.">Not yet. Aqua currently provides an APT/dpkg frontend with package and repository inspection, transaction previews and package holds. Cross-source per-application version policies are still in development.</p></details>
+    <details><summary data-i18n="Can I install packages from PUR?">Can I install packages from PUR?</summary><p data-i18n="PUR has a recipe metadata format, schema and validator, but no published package recipes, sandboxed build workers or signed binary publication endpoint yet.">PUR has a recipe metadata format, schema and validator, but no published package recipes, sandboxed build workers or signed binary publication endpoint yet.</p></details>
+    <details><summary data-i18n="Is %Shell ready as the default desktop?">Is %Shell ready as the default desktop?</summary><p data-i18n="%Shell is under development. The repository has a Quickshell UI and a Hyprland configuration, but it is not yet a verified Debian package or a ready-to-ship Percent session.">%Shell is under development. The repository has a Quickshell UI and a Hyprland configuration, but it is not yet a verified Debian package or a ready-to-ship Percent session.</p></details>
+    <details><summary data-i18n="Are system snapshots and rollback available?">Are system snapshots and rollback available?</summary><p data-i18n="They are design goals, not features shipped by Astraea 0.1. Btrfs is the preferred initial snapshot backend, but transactional updates, bootable generations and rollback still need implementation and testing.">They are design goals, not features shipped by Astraea 0.1. Btrfs is the preferred initial snapshot backend, but transactional updates, bootable generations and rollback still need implementation and testing.</p></details>
+  </div>
+</section>
+""")
+
+# ---------- support
+page('support.html','Support | Percent Linux',f"""
+<section class="top">
+  {t('h1','Support','Support')}
+  {lead('Percent is an early-stage project. Support currently happens through the project documentation and GitHub issue trackers, not a staffed support service.','Percent is an early-stage project. Support currently happens through the project documentation and GitHub issue trackers, not a staffed support service.')}
+  <div class="project-grid">
+    <article>{t('h2','Build problems','Build problems')}<p data-i18n="Check the Debian 13 host requirements and build steps first. Include the failing command and the relevant error output when opening an issue.">Check the Debian 13 host requirements and build steps first. Include the failing command and the relevant error output when opening an issue.</p><a class="btn-outline" href="https://github.com/irahax/percent-linux/blob/main/docs/BUILD.md" data-i18n="Build guide">Build guide</a></article>
+    <article>{t('h2','Project bugs','Project bugs')}<p data-i18n="Use the Percent Linux issue tracker for reproducible rootfs, metadata, validation or documentation problems.">Use the Percent Linux issue tracker for reproducible rootfs, metadata, validation or documentation problems.</p><a class="btn-outline" href="https://github.com/irahax/percent-linux/issues" data-i18n="Percent Linux issues">Percent Linux issues</a></article>
+    <article>{t('h2','Aqua and desktop issues','Aqua and desktop issues')}<p data-i18n="Report Aqua issues in the Aqua repository and %Shell issues in the %Shell repository, with the project version and a minimal reproduction.">Report Aqua issues in the Aqua repository and %Shell issues in the %Shell repository, with the project version and a minimal reproduction.</p><a class="btn-outline" href="https://github.com/irahax/Aqua/issues" data-i18n="Aqua issues">Aqua issues</a></article>
+    <article>{t('h2','PUR contributions','PUR contributions')}<p data-i18n="Read the recipe format and security model before proposing a package recipe. The validator checks metadata; it does not replace review.">Read the recipe format and security model before proposing a package recipe. The validator checks metadata; it does not replace review.</p><a class="btn-outline" href="https://github.com/irahax/Percent-User-Repo/blob/main/CONTRIBUTING.md" data-i18n="PUR contribution guide">PUR contribution guide</a></article>
+  </div>
+</section>
+<section>
+  {t('h2','Before opening an issue','Before opening an issue')}
+  <div class="feature-list">
+    <p data-i18n="Include the Percent release label and host distribution version.">Include the Percent release label and host distribution version.</p>
+    <p data-i18n="List the exact command and the complete relevant error message.">List the exact command and the complete relevant error message.</p>
+    <p data-i18n="Describe what you expected and what happened instead.">Describe what you expected and what happened instead.</p>
+    <p data-i18n="Remove passwords, access tokens, private keys and personal data from logs before posting.">Remove passwords, access tokens, private keys and personal data from logs before posting.</p>
+  </div>
 </section>
 """)
