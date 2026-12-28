@@ -4,8 +4,8 @@ ORG='https://github.com/PercentLinux'; CODE='https://github.com/IrahaX/percent-l
 PUR='https://github.com/IrahaX/Percent-User-Repo'; ISSUES=ORG+'/Percent.github.io/issues'
 
 def t(tag,en,fa,attrs=''): return f'<{tag} {attrs} data-i18n="{escape(en)}">{en}</{tag}>'
-NAV=[('download.html','Get Percent','Get Percent'),('apps.html','Apps','Apps'),('showroom.html','Showroom','Showroom'),('versions.html','Versions','Versions')]
-MORE=[('docs.html','Docs','Docs'),('changelog.html','Changelog','Changelog'),('verify.html','Verify downloads','Verify downloads'),('develop.html','Develop','Develop')]
+NAV=[('download.html','Get Percent','Get Percent'),('apps.html','Apps','Apps'),('showroom.html','Showroom','Showroom')]
+MORE=[('versions.html','Versions','Versions'),('docs.html','Docs','Docs'),('changelog.html','Changelog','Changelog'),('verify.html','Verify downloads','Verify downloads'),('develop.html','Develop','Develop')]
 LANG_SWITCH='<label class="sr-only" for="language">Language</label><select class="language" id="language" aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt-BR">Português (Brasil)</option></select>'
 
 def page(file,title,body):
