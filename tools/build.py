@@ -17,7 +17,7 @@ def page(file,title,body):
       +col('Explore',[('index.html','Home'),('download.html','Get Percent'),('apps.html','Apps'),('showroom.html','Showroom'),('versions.html','Versions')])
       +col('Learn',[('docs.html','Documentation'),('changelog.html','Changelog'),('verify.html','Verify downloads'),('security.html','Security'),('faq.html','FAQ'),('https://github.com/irahax/percent-linux/tree/main/docs','Source documentation')])
       +col('Develop',[('develop.html','Contribute'),('support.html','Support'),('https://github.com/irahax/percent-linux','Percent Linux source'),('https://github.com/irahax/Aqua','Aqua source'),('https://github.com/irahax/percent-shell','%Shell source'),('https://github.com/irahax/Percent-User-Repo','PUR recipes'),('https://github.com/PercentLinux/Percent.github.io/issues','Report a problem')])
-      +'</div>'+foot_image+'<div class="fine">'
+      +'</div>'+LANG_SWITCH+foot_image+'<div class="fine">'
       +t('p','Percent 2026, MIT','Percent 2026, MIT')
       +'</div></footer>')
     html=f'''<!doctype html>
@@ -28,11 +28,11 @@ def page(file,title,body):
 <title>{title}</title>
 <meta name="description" content="Percent Linux 0.1 Astraea, a Debian 13 based Linux distribution in early development.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=20261228-9">
+<link rel="stylesheet" href="style.css?v=20261228-10">
 </head>
 <body data-page="{file[:-5]}">
 <header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
-<nav>{nav}{more}</nav>{LANG_SWITCH}</header>
+<nav>{nav}{more}</nav></header>
 <main>
 {body}
 </main>
