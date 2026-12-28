@@ -3,9 +3,9 @@ from html import escape
 ORG='https://github.com/PercentLinux'; CODE='https://github.com/IrahaX/percent-linux'
 PUR='https://github.com/IrahaX/Percent-User-Repo'; ISSUES=ORG+'/Percent.github.io/issues'
 
-def t(tag,en,fa,attrs=''): return f'<{tag} {attrs} data-fa="{escape(fa)}">{en}</{tag}>'
+def t(tag,en,fa,attrs=''): return f'<{tag} {attrs} data-i18n="{escape(en)}">{en}</{tag}>'
 NAV=[('showroom.html','Showroom','نمایشگاه'),('apps.html','Apps','برنامه‌ها'),('versions.html','Versions','نسخه‌ها')]
-LANG='<div class="langs"><button data-lang="en">English</button><button data-lang="fa" lang="fa">فارسی</button></div>'
+LANG_SWITCH='<label class="sr-only" for="language">Language</label><select class="language" id="language" aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt-BR">Português (Brasil)</option></select>'
 
 def page(file,title,body):
     nav=''.join(t('a',en,fa,f'href="{h}"'+(' aria-current="page"' if h==file else '')) for h,en,fa in NAV)
@@ -18,7 +18,7 @@ def page(file,title,body):
       +'</div>'+foot_image+'<div class="fine">'
       +t('p','Percent 2026, MIT','Percent 2026، پروانه MIT')
       +t('p','Photos are dithered in your browser. <a href="CREDITS.md">Image credits</a>','عکس‌ها در مرورگر تو dither می‌شوند.')
-      +LANG+'</div></footer>')
+      +'</div></footer>')
     html=f'''<!doctype html>
 <html lang="en" dir="ltr">
 <head>
@@ -27,17 +27,17 @@ def page(file,title,body):
 <title>{title}</title>
 <meta name="description" content="Percent Linux 0.1 Astraea, a Debian 13 based Linux distribution in early development.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=20261228-4">
+<link rel="stylesheet" href="style.css?v=20261228-5">
 </head>
 <body data-page="{file[:-5]}">
 <header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
-<nav>{nav}{t('a','More','بیشتر','href="#index"')}</nav><button class="globe" id="globe" aria-label="Change language"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></button></header>
+<nav>{nav}{t('a','More','بیشتر','href="#index"')}</nav>{LANG_SWITCH}</header>
 <main>
 {body}
 </main>
 {foot}
-<script src="photo.js?v=20261228-4"></script>
-<script src="app.js?v=20261228-4"></script>
+<script src="photo.js?v=20261228-5"></script>
+<script src="app.js?v=20261228-5"></script>
 </body>
 </html>
 '''
@@ -96,26 +96,18 @@ make check && make rootfs && make validate</pre><button class="text" id="copy">C
   <p id="gmsg" class="small" aria-live="polite"></p>
 </section>""")
 
-# ---------- showroom: screenshots are not published yet
+# ---------- showroom: no complete screenshot has been published
 page('showroom.html','Showroom | Percent',f"""
 <section class="top">
   {t('h1','Showroom','نمایشگاه')}
-  {lead('No official screenshots have been released yet. The showroom will be updated when images are ready.','هنوز هیچ اسکرین‌شات رسمی منتشر نشده. وقتی تصاویر آماده و منتشر شوند، این بخش به‌روزرسانی می‌شود.')}
+  {lead('No screenshots have been published yet. The showroom will open when the first complete desktop capture is ready.','هنوز هیچ اسکرین‌شاتی منتشر نشده. شوروم بعد از آماده‌شدن اولین تصویر کامل دسکتاپ باز می‌شود.')}
   <div class="showroom-empty" role="status">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h-4l-2 3H4v12h16v-8M16 5h.01M3 3l18 18"/><circle cx="12" cy="13" r="3"/></svg>
     {t('h2','No screenshots yet','هنوز تصویری منتشر نشده')}
     {t('p','Official screenshots will appear here after they are released.','اسکرین‌شات‌های رسمی پس از انتشار در اینجا قرار می‌گیرند.')}
   </div>
-</section>
-<canvas class="dither" aria-hidden="true"></canvas>
-<section>
-  {t('h2','Try a workspace','یک ورک‌اسپیس امتحان کن')}
-  {lead('Open windows, close them and switch workspaces. This part is a web simulation, not a screenshot.','پنجره باز کن، ببند و ورک‌اسپیس عوض کن. این بخش یک شبیه‌سازی وب است، نه اسکرین‌شات.')}
-  <div class="screen" dir="ltr">
-    <div class="bar"><button id="launch" aria-label="Open a window">%</button><div id="ws"></div><button id="flt">float</button><span id="clock"></span></div>
-    <div id="desk"></div><div id="apps" hidden></div>
-  </div>
 </section>""")
+
 
 # ---------- apps
 APPS=[('shots/panels','%Shell','Bar, island, launcher and widgets. In development, not yet packaged for Debian.','نوار، island، اجراکننده و ویجت. در حال توسعه و هنوز برای Debian بسته‌بندی نشده.','https://github.com/IrahaX/percent-shell'),
