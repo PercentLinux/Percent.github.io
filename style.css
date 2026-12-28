@@ -29,7 +29,7 @@ section{max-width:1200px;margin:auto;padding:72px 5vw}
 .small{font-size:.92rem;color:var(--mute);margin-top:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;background:var(--sage);color:var(--bg);padding:11px 22px;font-weight:600;text-decoration:none;border:1px solid var(--sage);border-radius:0;box-shadow:none;transition:background .16s ease,color .16s ease,translate .16s ease}.btn:hover{background:transparent;color:var(--sage)}
 .btn:active{translate:0 1px;box-shadow:none}
-.text{text-decoration:underline;text-underline-offset:7px}
+.text{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:0;text-decoration:none;text-underline-offset:0;transition:background .16s ease,color .16s ease,border-color .16s ease}.text:hover{background:var(--sage);border-color:var(--sage);color:var(--bg)}
 .row{display:flex;flex-wrap:wrap;gap:26px;align-items:center}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:48px}.hero>*{min-width:0}
 .hero h1{margin-bottom:26px}html[dir=rtl] .hero h1{text-align:right;font-weight:400}
