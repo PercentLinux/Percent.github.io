@@ -38,7 +38,7 @@ def page(file,title,body):
 </main>
 {foot}
 <script src="photo.js?v=20261228-6"></script>
-<script src="app.js?v=20261228-6"></script>
+<script src="app.js?v=20261228-7"></script>
 </body>
 </html>
 '''
