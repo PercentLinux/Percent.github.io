@@ -4,20 +4,21 @@ ORG='https://github.com/PercentLinux'; CODE='https://github.com/IrahaX/percent-l
 PUR='https://github.com/IrahaX/Percent-User-Repo'; ISSUES=ORG+'/Percent.github.io/issues'
 
 def t(tag,en,fa,attrs=''): return f'<{tag} {attrs} data-i18n="{escape(en)}">{en}</{tag}>'
-NAV=[('showroom.html','Showroom','نمایشگاه'),('apps.html','Apps','برنامه‌ها'),('versions.html','Versions','نسخه‌ها')]
+NAV=[('download.html','Get Percent','Get Percent'),('apps.html','Apps','Apps'),('showroom.html','Showroom','Showroom'),('versions.html','Versions','Versions')]
+MORE=[('docs.html','Docs','Docs'),('changelog.html','Changelog','Changelog'),('verify.html','Verify downloads','Verify downloads'),('develop.html','Develop','Develop')]
 LANG_SWITCH='<label class="sr-only" for="language">Language</label><select class="language" id="language" aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt-BR">Português (Brasil)</option></select>'
 
 def page(file,title,body):
-    nav=''.join(t('a',en,fa,f'href="{h}"'+(' aria-current="page"' if h==file else '')) for h,en,fa in NAV)
+    nav=''.join(t('a',en,en,f'href="{h}"'+(' aria-current="page"' if h==file else '')) for h,en,_ in NAV)
+    more='<details class="nav-more"><summary>'+t('span','More','More')+'</summary><div class="nav-menu">'+''.join(t('a',en,en,f'href="{h}"') for h,en,_ in MORE)+'</div></details>'
     foot_image = '' if file == 'showroom.html' else '<canvas class="photo foot" data-src="assets/photos/abbey.jpg" aria-hidden="true"></canvas>'
-    def col(h,hf,items): return '<div>'+t('h3',h,hf)+''.join(t('a',en,fa,f'href="{u}"') for u,en,fa in items)+'</div>'
+    def col(h,items): return '<div>'+t('h3',h,h)+''.join(t('a',en,en,f'href="{u}"') for u,en in items)+'</div>'
     foot=('<footer id="index"><div class="cols">'
-      +col('Percent','Percent',NAV)
-      +col('Build','ساخت',[(CODE,'Source','سورس'),(CODE+'/tree/main/docs','Documentation','مستندات'),(PUR,'PUR recipes','دستورهای PUR'),('index.html#get','Build a rootfs','ساخت rootfs')])
-      +col('Talk','گفتگو',[(ORG,'GitHub','GitHub'),(ISSUES,'Report a problem','گزارش مشکل')])
+      +col('Explore',[('index.html','Home'),('download.html','Get Percent'),('apps.html','Apps'),('showroom.html','Showroom'),('versions.html','Versions')])
+      +col('Learn',[('docs.html','Documentation'),('changelog.html','Changelog'),('verify.html','Verify downloads'),('https://github.com/irahax/percent-linux/tree/main/docs','Source documentation')])
+      +col('Develop',[('develop.html','Contribute'),('https://github.com/irahax/percent-linux','Percent Linux source'),('https://github.com/irahax/Aqua','Aqua source'),('https://github.com/irahax/percent-shell','%Shell source'),('https://github.com/irahax/Percent-User-Repo','PUR recipes'),('https://github.com/PercentLinux/Percent.github.io/issues','Report a problem')])
       +'</div>'+foot_image+'<div class="fine">'
-      +t('p','Percent 2026, MIT','Percent 2026، پروانه MIT')
-      +t('p','Photos are dithered in your browser. <a href="CREDITS.md">Image credits</a>','عکس‌ها در مرورگر تو dither می‌شوند.')
+      +t('p','Percent 2026, MIT','Percent 2026, MIT')
       +'</div></footer>')
     html=f'''<!doctype html>
 <html lang="en" dir="ltr">
@@ -27,17 +28,17 @@ def page(file,title,body):
 <title>{title}</title>
 <meta name="description" content="Percent Linux 0.1 Astraea, a Debian 13 based Linux distribution in early development.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=20261228-5">
+<link rel="stylesheet" href="style.css?v=20261228-6">
 </head>
 <body data-page="{file[:-5]}">
 <header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
-<nav>{nav}{t('a','More','بیشتر','href="#index"')}</nav>{LANG_SWITCH}</header>
+<nav>{nav}{more}</nav>{LANG_SWITCH}</header>
 <main>
 {body}
 </main>
 {foot}
-<script src="photo.js?v=20261228-5"></script>
-<script src="app.js?v=20261228-5"></script>
+<script src="photo.js?v=20261228-6"></script>
+<script src="app.js?v=20261228-6"></script>
 </body>
 </html>
 '''
