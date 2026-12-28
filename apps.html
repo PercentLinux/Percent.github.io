@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apps | Percent</title>
+<meta name="description" content="Percent Linux 0.1 Astraea, a Debian 13 based Linux distribution in early development.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="apps">
+<header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
+<nav><a href="showroom.html" data-fa="نمایشگاه">Showroom</a><a href="apps.html" aria-current="page" data-fa="برنامه‌ها">Apps</a><a href="versions.html" data-fa="نسخه‌ها">Versions</a><a href="#index" data-fa="بیشتر">More</a></nav><button class="globe" id="globe" aria-label="Change language">⊕</button></header>
+<main>
+
+<section class="intro top">
+  <h1  data-fa="برنامه‌ها">Apps</h1>
+  <p class="lead" data-fa="این‌ها را هم ما می‌سازیم. همه متن‌بازند و هرکدام می‌گوید کجای راه است.">We make these too. All of them are open source, and each one says how far along it is.</p>
+  <div class="grid"><a class="app" href="https://github.com/IrahaX/percent-shell"><canvas class="engrave" data-art="butterfly" data-fit="contain" aria-hidden="true"></canvas><h3 dir="ltr">%Shell</h3><p  data-fa="پوسته دسکتاپ: پنل، اجراکننده و ویجت. در حال توسعه و هنوز برای Debian بسته‌بندی نشده.">The desktop shell: panels, launcher and widgets. In development, not yet packaged for Debian.</p></a><a class="app" href="#aqua"><canvas class="engrave" data-art="amphora" data-fit="contain" aria-hidden="true"></canvas><h3 dir="ltr">Aqua</h3><p  data-fa="تغییرها را پیش از اجرای APT ببین و بسته‌ها را نگه دار. سیاست نسخه برای هر برنامه قدم بعدی است.">Preview changes before APT runs them, and hold packages. Per-app version policies come next.</p></a><a class="app" href="https://github.com/IrahaX/Percent-User-Repo"><canvas class="engrave" data-art="chest" data-fit="contain" aria-hidden="true"></canvas><h3 dir="ltr">PUR</h3><p  data-fa="مخزن کاربران Percent: دستور ساخت بسته از طرف جامعه.">The Percent User Repository: community package recipes.</p></a><a class="app" href="https://github.com/IrahaX/percent-linux"><canvas class="engrave" data-art="key" data-fit="contain" aria-hidden="true"></canvas><h3 dir="ltr">Installer</h3><p  data-fa="نصب‌کننده ترمینالی Percent. برنامه‌ریزی شده و آماده نیست.">A terminal installer for Percent. Planned, not ready.</p></a></div>
+</section>
+<section id="aqua">
+  <h2>Aqua</h2>
+  <p class="lead" data-fa="برای هر برنامه یک سیاست انتخاب کن. این طراحی هدف است و ترمینال یک دموی وب است.">Pick a policy for each app. This is the target design, and the terminal is a web demo.</p>
+  <div id="policies"></div>
+  <div class="term" dir="ltr"><div id="out" aria-live="polite"></div><form id="term"><span>$</span><input id="in" autocomplete="off" spellcheck="false" placeholder="help" aria-label="Terminal input"></form></div>
+</section>
+</main>
+<footer id="index"><div class="cols"><div><h3  data-fa="Percent">Percent</h3><a href="showroom.html" data-fa="نمایشگاه">Showroom</a><a href="apps.html" data-fa="برنامه‌ها">Apps</a><a href="versions.html" data-fa="نسخه‌ها">Versions</a></div><div><h3  data-fa="ساخت">Build</h3><a href="https://github.com/IrahaX/percent-linux" data-fa="سورس">Source</a><a href="https://github.com/IrahaX/percent-linux/tree/main/docs" data-fa="مستندات">Documentation</a><a href="https://github.com/IrahaX/Percent-User-Repo" data-fa="دستورهای PUR">PUR recipes</a><a href="index.html#seat" data-fa="ساخت rootfs">Build a rootfs</a></div><div><h3  data-fa="گفتگو">Talk</h3><a href="https://github.com/PercentLinux" data-fa="GitHub">GitHub</a><a href="https://github.com/PercentLinux/Percent.github.io/issues" data-fa="گزارش مشکل">Report a problem</a></div></div><canvas class="engrave foot" data-art="waves" data-fit="cover" aria-hidden="true"></canvas><div class="fine"><p  data-fa="Percent 2026، پروانه MIT">Percent 2026, MIT</p><p  data-fa="تصویرها با کد ساخته و زنده در مرورگر تو حکاکی می‌شوند.">The art is rendered from code and engraved live in your browser.</p><div class="langs"><button data-lang="en">English</button><button data-lang="fa" lang="fa">فارسی</button></div></div></footer>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

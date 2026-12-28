@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Versions | Percent</title>
+<meta name="description" content="Percent Linux 0.1 Astraea, a Debian 13 based Linux distribution in early development.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="versions">
+<header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
+<nav><a href="showroom.html" data-fa="نمایشگاه">Showroom</a><a href="apps.html" data-fa="برنامه‌ها">Apps</a><a href="versions.html" aria-current="page" data-fa="نسخه‌ها">Versions</a><a href="#index" data-fa="بیشتر">More</a></nav><button class="globe" id="globe" aria-label="Change language">⊕</button></header>
+<main>
+
+<section class="intro top">
+  <h1  data-fa="نسخه‌ها">Versions</h1>
+  <div class="now"><strong dir="ltr">Percent Linux 0.1 Astraea</strong><p  data-fa="اولین بوت‌استرپ تکرارپذیر: یک root filesystem مینیمال Debian با هویت Percent و ابزار ساخت.">The first reproducible bootstrap: a minimal Debian root filesystem with Percent identity and build tooling.</p></div>
+  <h2  data-fa="نسخه را چطور بخوانیم">How to read a version</h2>
+  <div class="digits" dir="ltr"><div><b dir="ltr">0.</b><p  data-fa="Major: تغییر بزرگ پلتفرم یا سازگاری.">Major. A big platform or compatibility change.</p></div><div><b dir="ltr">1.</b><p  data-fa="Minor: قابلیت‌های تازه‌ای که می‌بینی.">Minor. New features you will notice.</p></div><div><b dir="ltr">0</b><p  data-fa="Patch: فقط رفع اشکال.">Patch. Fixes only.</p></div></div>
+  <h2  data-fa="حرف‌ها">The letters</h2>
+  <p class="lead" data-fa="هر انتشار یک کانال و یک نوع هم دارد. از هرکدام یکی را بزن.">A release also carries a channel and a type. Tap one of each.</p>
+  <output class="label" id="label" dir="ltr">1.0.0 U N</output>
+  <div class="codes" id="chan" dir="ltr"></div><div class="codes" id="type" dir="ltr"></div>
+  <p id="meaning" class="small" aria-live="polite"></p>
+</section>
+<section id="progress">
+  <h2  data-fa="0.1 کجاست">Where 0.1 stands</h2>
+  <p class="lead" data-fa="کارهای پایه از نقشه راه. روی هر خانه بزن تا بخوانی.">The baseline tasks from the roadmap. Tap a square to read it.</p>
+  <div id="cells"></div><p id="task" class="small" aria-live="polite"></p>
+</section>
+</main>
+<footer id="index"><div class="cols"><div><h3  data-fa="Percent">Percent</h3><a href="showroom.html" data-fa="نمایشگاه">Showroom</a><a href="apps.html" data-fa="برنامه‌ها">Apps</a><a href="versions.html" data-fa="نسخه‌ها">Versions</a></div><div><h3  data-fa="ساخت">Build</h3><a href="https://github.com/IrahaX/percent-linux" data-fa="سورس">Source</a><a href="https://github.com/IrahaX/percent-linux/tree/main/docs" data-fa="مستندات">Documentation</a><a href="https://github.com/IrahaX/Percent-User-Repo" data-fa="دستورهای PUR">PUR recipes</a><a href="index.html#seat" data-fa="ساخت rootfs">Build a rootfs</a></div><div><h3  data-fa="گفتگو">Talk</h3><a href="https://github.com/PercentLinux" data-fa="GitHub">GitHub</a><a href="https://github.com/PercentLinux/Percent.github.io/issues" data-fa="گزارش مشکل">Report a problem</a></div></div><canvas class="engrave foot" data-art="waves" data-fit="cover" aria-hidden="true"></canvas><div class="fine"><p  data-fa="Percent 2026، پروانه MIT">Percent 2026, MIT</p><p  data-fa="تصویرها با کد ساخته و زنده در مرورگر تو حکاکی می‌شوند.">The art is rendered from code and engraved live in your browser.</p><div class="langs"><button data-lang="en">English</button><button data-lang="fa" lang="fa">فارسی</button></div></div></footer>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

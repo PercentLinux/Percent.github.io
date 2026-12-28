@@ -1,125 +1,50 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-look="soil">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Percent Linux</title>
-<meta name="description" content="Percent is a Debian 13 based Linux distribution with its own desktop shell and the Aqua package manager. In early development.">
+<title>Percent Linux 0.1 Astraea</title>
+<meta name="description" content="Percent Linux 0.1 Astraea, a Debian 13 based Linux distribution in early development.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;600;800&family=Vazirmatn:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<canvas id="fx" aria-hidden="true"></canvas>
-<header class="nav">
-  <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="30" height="30"><b>Percent</b></a>
-  <nav>
-    <a href="#showroom" data-fa="نمایشگاه">Showroom</a>
-    <a href="#aqua">Aqua</a>
-    <a href="#time" data-fa="بازگشت">Rollback</a>
-    <a href="#install" data-fa="ساخت">Build</a>
-  </nav>
-  <div class="tools">
-    <button id="palBtn" aria-label="Command palette">/</button>
-    <button id="lang" lang="fa">فارسی</button>
-  </div>
-</header>
+<body data-page="index">
+<header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
+<nav><a href="showroom.html" data-fa="نمایشگاه">Showroom</a><a href="apps.html" data-fa="برنامه‌ها">Apps</a><a href="versions.html" data-fa="نسخه‌ها">Versions</a><a href="#index" data-fa="بیشتر">More</a></nav><button class="globe" id="globe" aria-label="Change language">⊕</button></header>
+<main>
 
-<main id="top">
 <section class="hero">
-  <div class="heroText">
-    <h1 data-fa="سیستم تو، درصد به درصد.">Your system, down to the last percent.</h1>
-    <p data-fa="توزیعی بر پایه‌ی Debian 13، با پوسته‌ی دسکتاپ خودش و مدیر بسته‌ی Aqua. سریع، جمع‌وجور و کاملاً در اختیار تو.">A Debian 13 based distribution with its own desktop shell and the Aqua package manager. Fast, lean and fully in your hands.</p>
-    <div class="row">
-      <a class="btn solid" href="#showroom" data-fa="دسکتاپ رو امتحان کن">Try the desktop</a>
-      <a class="btn" href="#install" data-fa="از سورس بساز">Build from source</a>
-    </div>
-    <p class="small" data-fa="Astraea 0.1 در حال توسعه است و هنوز ISO قابل بوت ندارد.">Astraea 0.1 is in development. There is no bootable ISO yet.</p>
-  </div>
-  <div class="heroArt">
-    <canvas id="dots" role="img" aria-label="Percent logo made of particles"></canvas>
-    <p class="small" data-fa="دست بکش روی لوگو، یا کلیک کن تا منفجر بشه.">Move across the logo, or click to burst it.</p>
-  </div>
+  <canvas class="engrave scene" data-art="sky" data-figure="astraea" data-fit="cover" role="img" aria-label="Engraving of Astraea holding a balance under the moon"></canvas>
+  <div class="target" id="target"><span class="tag">IrahaX</span><a class="frame" href="https://github.com/IrahaX" aria-label="IrahaX on GitHub"><img src="assets/percent-logo.png" alt=""><i></i><i></i><i></i><i></i></a><a class="tag link" href="https://github.com/IrahaX">github.com/IrahaX</a></div>
+  <div class="glyphs" id="glyphs" aria-hidden="true"></div>
 </section>
-
-<div class="band" aria-hidden="true"><div id="band"></div></div>
-
-<section id="showroom">
-  <h2 data-fa="نمایشگاه">Showroom</h2>
-  <p class="lead" data-fa="یک شبیه‌سازی از حال‌وهوای %Shell. پنجره باز کن، ورک‌اسپیس عوض کن و ظاهر کل سایت رو تغییر بده. تصویر واقعی محصول نیست.">A concept simulation of %Shell. Open windows, switch workspaces and restyle the whole page. It is not a screenshot of the product.</p>
-  <div class="screen" id="screen" dir="ltr">
-    <div class="bar">
-      <button id="launch" aria-label="Launcher">%</button>
-      <div id="ws"></div>
-      <span id="clock"></span>
-      <button id="ccBtn" aria-label="Control center">◐</button>
-    </div>
-    <div id="desk"></div>
-    <div id="launcher" hidden><input id="lq" placeholder="Search apps" aria-label="Search apps"><div id="apps"></div></div>
-    <div id="cc" hidden>
-      <label>Gaps <input type="range" id="gap" min="0" max="28" value="10"></label>
-      <label>Rounding <input type="range" id="round" min="0" max="24" value="12"></label>
-      <label>Opacity <input type="range" id="op" min="55" max="100" value="92"></label>
-      <label class="chk"><input type="checkbox" id="float"> Floating</label>
-    </div>
-  </div>
-  <div class="looks" id="looks" role="group" aria-label="Looks"></div>
-  <p class="small" data-fa="میانبرها وقتی موس روی دسکتاپ است: Enter ترمینال، Q بستن، F شناور، ۱ تا ۴ ورک‌اسپیس.">With the pointer over the desktop: Enter opens a terminal, Q closes, F floats, 1–4 switch workspaces.</p>
+<section class="intro">
+  <h1  data-fa="صبر، فضیلت است">Patience is a virtue</h1>
+  <p class="lead" data-fa="Percent Linux 0.1 Astraea توزیعی بر پایه Debian است که اختیارش با توست. اول راه است و همین را هم می‌گوید.">Percent Linux 0.1 Astraea is a Debian based distribution that stays in your hands. It is early, and it says so.</p>
+  <a class="cut" href="#seat" data-fa="Percent را بساز">Build Percent</a>
+  <ul class="feats"><li  data-fa="زیرش Debian 13 Trixie است، برای AMD64.">Debian 13 Trixie underneath, for AMD64.</li><li  data-fa="%Shell، یک ظاهر دسکتاپ یکدست، با شروع از Hyprland.">%Shell, one desktop look, starting on Hyprland.</li><li  data-fa="Aqua، تا هر برنامه سیاست نسخه خودش را داشته باشد.">Aqua, so each app gets its own version policy.</li><li  data-fa="به‌روزرسانی‌هایی که پیش از اجرا می‌خوانی و تأیید می‌کنی.">Updates you read and approve before they run.</li></ul>
 </section>
-
-<section id="aqua" class="split">
-  <div>
-    <h2>Aqua</h2>
-    <p class="lead" data-fa="هر برنامه سیاست نسخه‌ی خودش را دارد. یکی را انتخاب کن و ببین Aqua چه چیزی را نگه می‌دارد. این طراحی هدف است و هنوز منتشر نشده.">Every app gets its own version policy. Pick one and see what Aqua would do. This is the target design and is not shipped yet.</p>
-    <div id="policies"></div>
-  </div>
-  <div class="term" dir="ltr">
-    <div id="out" aria-live="polite"></div>
-    <form id="cmd"><span>$</span><input id="in" autocomplete="off" spellcheck="false" aria-label="Terminal input" placeholder="help"></form>
-  </div>
-</section>
-
-<section id="time">
-  <h2 data-fa="ماشین زمان">Time machine</h2>
-  <p class="lead" data-fa="هر به‌روزرسانی یک نسل جدید می‌سازد. خرابش کن و برگرد. این هدف معماری است و هنوز پیاده‌سازی نشده.">Each update makes a new generation. Break one and go back. This is an architecture goal, not a working feature yet.</p>
-  <div class="gens" id="gens" dir="ltr"></div>
-  <div class="row"><button class="btn solid" id="upd" data-fa="به‌روزرسانی">Update</button><button class="btn" id="brk" data-fa="خرابش کن">Break it</button><button class="btn" id="back" data-fa="برگشت به نسل سالم">Roll back</button></div>
-  <p id="gmsg" class="small" aria-live="polite"></p>
-</section>
-
-<section class="split">
-  <div>
-    <h2 data-fa="صبر، فضیلت است.">Patience is a virtue.</h2>
-    <p class="lead" data-fa="شعار Astraea. چیزی را تمام‌شده نشان نمی‌دهیم مگر تمام شده باشد. روی خانه‌ها بزن تا کارهای پایه را ببینی.">The Astraea motto. Nothing is called done until it is. Tap the cells to read the baseline tasks.</p>
-    <p id="task" class="task" aria-live="polite"></p>
-    <div id="cells"></div>
-  </div>
-  <div class="meter"><output id="pct">0%</output><span data-fa="از کارهای پایه‌ی مخزن">of the repository baseline tasks</span></div>
-</section>
-
-<section id="install">
-  <h2 data-fa="از سورس بساز">Build it yourself</h2>
-  <p class="lead" data-fa="روی Debian 13 یا توزیع سازگار. خروجی یک root filesystem است، نه ISO.">On Debian 13 or a compatible host. The result is a root filesystem, not an ISO.</p>
-  <div class="code" dir="ltr"><pre id="snip">sudo apt install git debootstrap make
+<section id="seat">
+  <div class="head"><h2  data-fa="بفرما بنشین">Take a seat</h2><div class="count"><output id="pct">0%</output><a href="versions.html#progress" data-fa="از کارهای پایه انجام شده">of baseline tasks done</a></div></div>
+  <p class="lead" data-fa="Percent رایگان و متن‌باز است. هنوز دانلودی ندارد. امروز می‌توانی root filesystem آن را بسازی.">Percent is free and open source. There is no download yet. Today you can build its root filesystem.</p>
+  <table><tr><th>Root filesystem</th><td  data-fa="پایه Debian 13 با هویت Percent، روی سیستم خودت ساخته می‌شود">Debian 13 base with Percent identity, built on your machine</td><td><a href="#build">Build</a></td></tr><tr><th>Offline image</th><td  data-fa="ایمیج USB قابل بوت">A bootable USB image</td><td><span class="no" data-fa="هنوز نه">Not yet</span></td></tr><tr><th>Installer</th><td  data-fa="نصب‌کننده ترمینالی با Go">A terminal installer written in Go</td><td><span class="no" data-fa="هنوز نه">Not yet</span></td></tr></table>
+  <div id="build"><h4  data-fa="روی Debian 13 یا سیستم سازگار">On Debian 13 or a compatible host</h4>
+  <div class="cmd" dir="ltr"><pre id="snip">sudo apt install git debootstrap make
 git clone https://github.com/IrahaX/percent-linux
 cd percent-linux
-make check
-make rootfs
-make validate</pre><button class="btn" id="copy">Copy</button></div>
+make check && make rootfs && make validate</pre><button class="text" id="copy">Copy</button></div>
+  <p class="small" data-fa="خروجی یک root filesystem در build/rootfs است، نه ISO.">You get a root filesystem in build/rootfs, not an ISO.</p></div>
+</section>
+<section>
+  <h2  data-fa="برگرد به عقب">Go back in time</h2>
+  <p class="lead" data-fa="هر به‌روزرسانی باید نسلی تازه بسازد که بتوانی به آن برگردی. ایده را اینجا امتحان کن. هدف طراحی است و هنوز ساخته نشده.">Each update should make a new generation you can return to. Try the idea here. It is a design goal and is not built yet.</p>
+  <div class="gens" id="gens" dir="ltr"></div>
+  <div class="row"><button class="cut" id="upd" data-fa="به‌روزرسانی">Update</button><button class="text" id="brk" data-fa="خرابش کن">Break it</button><button class="text" id="back" data-fa="برگرد">Roll back</button></div>
+  <p id="gmsg" class="small" aria-live="polite"></p>
 </section>
 </main>
-
-<footer>
-  <img src="assets/percent-logo.png" alt="Percent" width="190" height="156">
-  <div class="row">
-    <a href="https://github.com/IrahaX/percent-linux">percent-linux</a>
-    <a href="https://github.com/IrahaX/Percent-User-Repo">PUR</a>
-  </div>
-  <p class="small" data-fa="برای دیدن پروانه‌ها، یک بار کلید % را بزن.">Press % to release the butterflies.</p>
-</footer>
-
-<dialog id="pal"><input id="pq" placeholder="Jump to…" aria-label="Command"><ul id="pl"></ul></dialog>
+<footer id="index"><div class="cols"><div><h3  data-fa="Percent">Percent</h3><a href="showroom.html" data-fa="نمایشگاه">Showroom</a><a href="apps.html" data-fa="برنامه‌ها">Apps</a><a href="versions.html" data-fa="نسخه‌ها">Versions</a></div><div><h3  data-fa="ساخت">Build</h3><a href="https://github.com/IrahaX/percent-linux" data-fa="سورس">Source</a><a href="https://github.com/IrahaX/percent-linux/tree/main/docs" data-fa="مستندات">Documentation</a><a href="https://github.com/IrahaX/Percent-User-Repo" data-fa="دستورهای PUR">PUR recipes</a><a href="index.html#seat" data-fa="ساخت rootfs">Build a rootfs</a></div><div><h3  data-fa="گفتگو">Talk</h3><a href="https://github.com/PercentLinux" data-fa="GitHub">GitHub</a><a href="https://github.com/PercentLinux/Percent.github.io/issues" data-fa="گزارش مشکل">Report a problem</a></div></div><canvas class="engrave foot" data-art="waves" data-fit="cover" aria-hidden="true"></canvas><div class="fine"><p  data-fa="Percent 2026، پروانه MIT">Percent 2026, MIT</p><p  data-fa="تصویرها با کد ساخته و زنده در مرورگر تو حکاکی می‌شوند.">The art is rendered from code and engraved live in your browser.</p><div class="langs"><button data-lang="en">English</button><button data-lang="fa" lang="fa">فارسی</button></div></div></footer>
+<script src="art.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
