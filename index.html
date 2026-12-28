@@ -6,54 +6,54 @@
 <title>Percent Linux 0.1 Astraea</title>
 <meta name="description" content="Percent Linux 0.1 Astraea, a Debian 13 based Linux distribution in early development.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=20261228-4">
+<link rel="stylesheet" href="style.css?v=20261228-5">
 </head>
 <body data-page="index">
 <header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
-<nav><a href="showroom.html" data-fa="نمایشگاه">Showroom</a><a href="apps.html" data-fa="برنامه‌ها">Apps</a><a href="versions.html" data-fa="نسخه‌ها">Versions</a><a href="#index" data-fa="بیشتر">More</a></nav><button class="globe" id="globe" aria-label="Change language"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></button></header>
+<nav><a href="showroom.html" data-i18n="Showroom">Showroom</a><a href="apps.html" data-i18n="Apps">Apps</a><a href="versions.html" data-i18n="Versions">Versions</a><a href="#index" data-i18n="More">More</a></nav><label class="sr-only" for="language">Language</label><select class="language" id="language" aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt-BR">Português (Brasil)</option></select></header>
 <main>
 
 <section class="hero">
   <div>
     <h1 dir="ltr">Percent Linux<br>0.1 Astraea</h1>
-    <p class="lead" data-fa="توزیعی بر پایه Debian که اختیارش با توست. صبر فضیلت است، و این یکی هنوز در حال ساخت است.">A Debian based distribution that stays in your hands. Patience is a virtue, and this one is still being built.</p>
-    <div class="row"><a class="btn" href="#get" data-fa="Percent را بگیر">Get Percent</a><a class="text" href="showroom.html" data-fa="داخلش را ببین">Look inside</a></div>
+    <p class="lead" data-i18n="A Debian based distribution that stays in your hands. Patience is a virtue, and this one is still being built.">A Debian based distribution that stays in your hands. Patience is a virtue, and this one is still being built.</p>
+    <div class="row"><a class="btn" href="#get" data-i18n="Get Percent">Get Percent</a><a class="text" href="showroom.html" data-i18n="Look inside">Look inside</a></div>
   </div>
-  <figure><canvas id="mosaic" data-src="assets/photos/abbey.jpg" role="img" aria-label="A ruined abbey in warm monochrome mosaic dithering"></canvas><figcaption  data-fa="روی کاشی‌ها دست بکش. کلیک کن تا به هم بریزند.">Touch a tile. Click to shuffle.</figcaption></figure>
+  <figure><canvas id="mosaic" data-src="assets/photos/abbey.jpg" role="img" aria-label="A ruined abbey in warm monochrome mosaic dithering"></canvas><figcaption data-i18n="Touch a tile. Click to shuffle.">Touch a tile. Click to shuffle.</figcaption></figure>
 </section>
 <canvas class="dither" aria-hidden="true"></canvas>
-<section><div class="feats"><div><h3  data-fa="Debian">Debian</h3><p  data-fa="زیرش Trixie است، برای AMD64.">Trixie underneath, for AMD64.</p></div><div><h3  data-fa="%Shell">%Shell</h3><p  data-fa="یک ظاهر دسکتاپ یکدست، با شروع از Hyprland.">One desktop look, starting on Hyprland.</p></div><div><h3  data-fa="Aqua">Aqua</h3><p  data-fa="هر برنامه سیاست نسخه خودش را دارد.">Each app gets its own version policy.</p></div><div><h3  data-fa="با تو">Your call</h3><p  data-fa="به‌روزرسانی را اول می‌خوانی و تأیید می‌کنی.">Updates you read and approve first.</p></div></div></section>
+<section><div class="feats"><div><h3 data-i18n="Debian">Debian</h3><p data-i18n="Trixie underneath, for AMD64.">Trixie underneath, for AMD64.</p></div><div><h3 data-i18n="%Shell">%Shell</h3><p data-i18n="One desktop look, starting on Hyprland.">One desktop look, starting on Hyprland.</p></div><div><h3 data-i18n="Aqua">Aqua</h3><p data-i18n="Each app gets its own version policy.">Each app gets its own version policy.</p></div><div><h3 data-i18n="Your call">Your call</h3><p data-i18n="Updates you read and approve first.">Updates you read and approve first.</p></div></div></section>
 <section id="get">
   <div class="split">
-    <div><h2  data-fa="Percent را بگیر">Get Percent</h2>
-    <p class="lead" data-fa="هنوز دانلودی نیست. امروز می‌توانی root filesystem را خودت بسازی.">There is no download yet. Today you can build the root filesystem yourself.</p></div>
+    <div><h2 data-i18n="Get Percent">Get Percent</h2>
+    <p class="lead" data-i18n="There is no download yet. Today you can build the root filesystem yourself.">There is no download yet. Today you can build the root filesystem yourself.</p></div>
     <canvas class="photo " data-src="assets/photos/rocket.jpg" role="img" aria-label="A rocket lifting off" tabindex="0"></canvas>
   </div>
-  <table><tr><th>Root filesystem</th><td  data-fa="پایه Debian 13 با هویت Percent، روی سیستم خودت ساخته می‌شود">Debian 13 base with Percent identity, built on your machine</td><td><a href="#build">Build</a></td></tr><tr><th>Offline image</th><td  data-fa="ایمیج USB قابل بوت">A bootable USB image</td><td><span class="no" data-fa="هنوز نه">Not yet</span></td></tr><tr><th>Installer</th><td  data-fa="نصب‌کننده ترمینالی با Go">A terminal installer written in Go</td><td><span class="no" data-fa="هنوز نه">Not yet</span></td></tr></table>
-  <div id="build"><h4  data-fa="روی Debian 13 یا سیستم سازگار">On Debian 13 or a compatible host</h4>
+  <table><tr><th>Root filesystem</th><td data-i18n="Debian 13 base with Percent identity, built on your machine">Debian 13 base with Percent identity, built on your machine</td><td><a href="#build">Build</a></td></tr><tr><th>Offline image</th><td data-i18n="A bootable USB image">A bootable USB image</td><td><span class="no" data-i18n="Not yet">Not yet</span></td></tr><tr><th>Installer</th><td data-i18n="A terminal installer written in Go">A terminal installer written in Go</td><td><span class="no" data-i18n="Not yet">Not yet</span></td></tr></table>
+  <div id="build"><h4 data-i18n="On Debian 13 or a compatible host">On Debian 13 or a compatible host</h4>
   <div class="cmd" dir="ltr"><pre id="snip">sudo apt install git debootstrap make
 git clone https://github.com/IrahaX/percent-linux
 cd percent-linux
 make check && make rootfs && make validate</pre><button class="text" id="copy">Copy</button></div>
-  <p class="small" data-fa="خروجی یک root filesystem در build/rootfs است، نه ISO.">You get a root filesystem in build/rootfs, not an ISO.</p></div>
+  <p class="small" data-i18n="You get a root filesystem in build/rootfs, not an ISO.">You get a root filesystem in build/rootfs, not an ISO.</p></div>
 </section>
 <canvas class="dither flip" aria-hidden="true"></canvas>
 <section id="progress">
-  <div class="split"><div><h2  data-fa="هنوز روی کار">Still in the works</h2>
-  <p class="lead" data-fa="0.1 اولین مرحله بوت‌استرپ است. روی هر خانه بزن تا کار پایه را بخوانی.">0.1 is the first bootstrap milestone. Tap a square to read each baseline task.</p></div>
-  <div class="count"><output id="pct">0%</output><span  data-fa="از کارهای پایه انجام شده">of baseline tasks done</span></div></div>
+  <div class="split"><div><h2 data-i18n="Still in the works">Still in the works</h2>
+  <p class="lead" data-i18n="0.1 is the first bootstrap milestone. Tap a square to read each baseline task.">0.1 is the first bootstrap milestone. Tap a square to read each baseline task.</p></div>
+  <div class="count"><output id="pct">0%</output><span data-i18n="of baseline tasks done">of baseline tasks done</span></div></div>
   <div id="cells"></div><p id="task" class="small" aria-live="polite"></p>
 </section>
 <section>
-  <h2  data-fa="برگرد به عقب">Go back in time</h2>
-  <p class="lead" data-fa="هر به‌روزرسانی باید نسلی تازه بسازد که بتوانی به آن برگردی. ایده را اینجا امتحان کن. هدف طراحی است و هنوز ساخته نشده.">Each update should make a new generation you can return to. Try the idea here. It is a design goal and is not built yet.</p>
+  <h2 data-i18n="Go back in time">Go back in time</h2>
+  <p class="lead" data-i18n="Each update should make a new generation you can return to. Try the idea here. It is a design goal and is not built yet.">Each update should make a new generation you can return to. Try the idea here. It is a design goal and is not built yet.</p>
   <div class="gens" id="gens" dir="ltr"></div>
-  <div class="row"><button class="btn" id="upd" data-fa="به‌روزرسانی">Update</button><button class="text" id="brk" data-fa="خرابش کن">Break it</button><button class="text" id="back" data-fa="برگرد">Roll back</button></div>
+  <div class="row"><button class="btn" id="upd" data-i18n="Update">Update</button><button class="text" id="brk" data-i18n="Break it">Break it</button><button class="text" id="back" data-i18n="Roll back">Roll back</button></div>
   <p id="gmsg" class="small" aria-live="polite"></p>
 </section>
 </main>
-<footer id="index"><div class="cols"><div><h3  data-fa="Percent">Percent</h3><a href="showroom.html" data-fa="نمایشگاه">Showroom</a><a href="apps.html" data-fa="برنامه‌ها">Apps</a><a href="versions.html" data-fa="نسخه‌ها">Versions</a></div><div><h3  data-fa="ساخت">Build</h3><a href="https://github.com/IrahaX/percent-linux" data-fa="سورس">Source</a><a href="https://github.com/IrahaX/percent-linux/tree/main/docs" data-fa="مستندات">Documentation</a><a href="https://github.com/IrahaX/Percent-User-Repo" data-fa="دستورهای PUR">PUR recipes</a><a href="index.html#get" data-fa="ساخت rootfs">Build a rootfs</a></div><div><h3  data-fa="گفتگو">Talk</h3><a href="https://github.com/PercentLinux" data-fa="GitHub">GitHub</a><a href="https://github.com/PercentLinux/Percent.github.io/issues" data-fa="گزارش مشکل">Report a problem</a></div></div><canvas class="photo foot" data-src="assets/photos/abbey.jpg" aria-hidden="true"></canvas><div class="fine"><p  data-fa="Percent 2026، پروانه MIT">Percent 2026, MIT</p><p  data-fa="عکس‌ها در مرورگر تو dither می‌شوند.">Photos are dithered in your browser. <a href="CREDITS.md">Image credits</a></p><div class="langs"><button data-lang="en">English</button><button data-lang="fa" lang="fa">فارسی</button></div></div></footer>
-<script src="photo.js?v=20261228-4"></script>
-<script src="app.js?v=20261228-4"></script>
+<footer id="index"><div class="cols"><div><h3 data-i18n="Percent">Percent</h3><a href="showroom.html" data-i18n="Showroom">Showroom</a><a href="apps.html" data-i18n="Apps">Apps</a><a href="versions.html" data-i18n="Versions">Versions</a></div><div><h3 data-i18n="Build">Build</h3><a href="https://github.com/IrahaX/percent-linux" data-i18n="Source">Source</a><a href="https://github.com/IrahaX/percent-linux/tree/main/docs" data-i18n="Documentation">Documentation</a><a href="https://github.com/IrahaX/Percent-User-Repo" data-i18n="PUR recipes">PUR recipes</a><a href="index.html#get" data-i18n="Build a rootfs">Build a rootfs</a></div><div><h3 data-i18n="Talk">Talk</h3><a href="https://github.com/PercentLinux" data-i18n="GitHub">GitHub</a><a href="https://github.com/PercentLinux/Percent.github.io/issues" data-i18n="Report a problem">Report a problem</a></div></div><canvas class="photo foot" data-src="assets/photos/abbey.jpg" aria-hidden="true"></canvas><div class="fine"><p data-i18n="Percent 2026, MIT">Percent 2026, MIT</p><p>Photos are dithered in your browser. <a href="CREDITS.md">Image credits</a></p></div></footer>
+<script src="photo.js?v=20261228-5"></script>
+<script src="app.js?v=20261228-5"></script>
 </body>
 </html>
