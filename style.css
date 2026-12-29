@@ -403,3 +403,31 @@ footer .foot-visual{position:relative;isolation:isolate;width:100%;margin-top:40
 footer .foot-visual::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:34%;pointer-events:none;background:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.94) 18%,rgba(0,0,0,.68) 52%,rgba(0,0,0,0) 100%)}
 footer .foot-image{display:block;width:100%;height:auto;aspect-ratio:1536/1144;object-fit:cover;object-position:center;filter:grayscale(1) sepia(.48) saturate(.82) hue-rotate(337deg) brightness(.92) contrast(1.06)}
 @media(max-width:700px){footer .foot-visual{margin-top:28px}footer .foot-visual::before{height:28%}}
+
+/* Button states: the cut shape must not hide the hover fill or the focus ring */
+body .btn:hover{background:#fff6e3;border-color:#fff6e3;color:var(--bg)}
+body :is(.btn,.btn-outline,.text,button):focus-visible{clip-path:none}
+.cmd .text{flex:none}
+
+/* Motion */
+.status-grid article,.project-grid article,.security-grid article,.doc-card{transition:translate .25s ease,border-color .25s ease,background .15s ease,color .15s ease,opacity .72s ease,transform .72s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){:is(.status-grid,.project-grid,.security-grid) article:hover,.doc-card:hover{translate:0 -4px;border-color:var(--sage)}}
+@media(prefers-reduced-motion:no-preference){
+  .ryoku-hero-image{animation:drift 24s ease-in-out infinite alternate}
+  .ryoku-hero-lines{animation:contours 14s ease-in-out infinite alternate}
+  .ryoku-hero-cross{animation:twinkle 3.6s ease-in-out infinite}
+  .ryoku-hero-cross.two{animation-delay:-1.2s}.ryoku-hero-cross.three{animation-delay:-2.4s}
+  .ryoku-hero-tagline::after{content:"_";margin-left:.2em;animation:blink 1.1s steps(1) infinite}
+  .gen.on{animation:pop .35s ease-out}
+  #cells button{transition:translate .15s ease}
+  #cells button:hover{translate:0 -3px}
+}
+@keyframes drift{to{transform:scale(1.08)}}
+@keyframes contours{from{transform:scale(1.08) translateX(-2%)}to{transform:scale(1.08) translateX(2%)}}
+@keyframes twinkle{50%{opacity:.2}}
+@keyframes blink{50%{opacity:0}}
+@keyframes pop{from{scale:.94}}
+
+/* Phones: give the command the full width, button below it */
+@media(max-width:760px){.cmd{flex-direction:column;align-items:stretch;gap:10px;padding:14px 16px}.cmd pre{flex:none;width:100%}.cmd .text{align-self:flex-end}}
+#rootfs .small+.btn-outline{margin-top:16px}

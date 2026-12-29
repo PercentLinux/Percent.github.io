@@ -28,7 +28,7 @@ def page(file,title,body):
 <title>{title}</title>
 <meta name="description" content="Percent Linux 0.1 Astraea, a Debian 13 based Linux distribution in early development.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=20261228-32">
+<link rel="stylesheet" href="style.css?v=20261229-1">
 </head>
 <body data-page="{file[:-5]}">
 <header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
@@ -38,7 +38,7 @@ def page(file,title,body):
 </main>
 {foot}
 <script src="photo.js?v=20261228-6"></script>
-<script src="app.js?v=20261228-9"></script>
+<script src="app.js?v=20261229-1"></script>
 </body>
 </html>
 '''
@@ -93,10 +93,10 @@ page('index.html','Percent Linux 0.1 Astraea',f"""
   </div>
   <table>{rows}</table>
   <div id="build">{t('h4','On Debian 13 or a compatible host','روی Debian 13 یا سیستم سازگار')}
-  <div class="cmd" dir="ltr"><pre id="snip">sudo apt install git debootstrap make
+  <div class="cmd" dir="ltr"><pre id="snip">sudo apt install git debootstrap debian-archive-keyring gpgv wget python3 make
 git clone {CODE}
 cd percent-linux
-make check && make rootfs && make validate</pre><button class="text" id="copy">Copy</button></div>
+make check && make rootfs && sudo make validate</pre><button class="text" id="copy">Copy</button></div>
   {t('p','You get a root filesystem in build/rootfs, not an ISO.','خروجی یک root filesystem در build/rootfs است، نه ISO.','class="small"')}</div>
 </section>
 <canvas class="dither flip" aria-hidden="true"></canvas>
@@ -178,12 +178,12 @@ page('download.html','Get Percent | Percent Linux',f"""
 <section id="rootfs">
   {t('h2','Build the root filesystem','Build the root filesystem')}
   {lead('Use a Debian 13 or compatible Linux build host with network access and root privileges.','Use a Debian 13 or compatible Linux build host with network access and root privileges.')}
-  <div class="cmd" dir="ltr"><pre>sudo apt install git debootstrap debian-archive-keyring gpgv wget make
+  <div class="cmd" dir="ltr"><pre>sudo apt install git debootstrap debian-archive-keyring gpgv wget python3 make
 git clone https://github.com/irahax/percent-linux
 cd percent-linux
 make check
 make rootfs
-make validate</pre></div>
+sudo make validate</pre></div>
   <p class="small">The result is written to <code>build/rootfs</code>. It is a root filesystem, not a bootable installer. Review the build guide before using the output.</p>
   <a class="btn-outline" href="https://github.com/irahax/percent-linux/blob/main/docs/BUILD.md" data-i18n="Read the build guide">Read the build guide</a>
 </section>

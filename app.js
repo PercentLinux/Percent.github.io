@@ -145,6 +145,7 @@ let locale=store.get('lang')||'en';
 if(!['en','de','es','fr','pt-BR'].includes(locale))locale='en';
 const tr=(en)=>translations[locale]?.[en]||en;
 const redraw=[];
+const keepFocus=(box,render)=>{const i=[...box.querySelectorAll('button')].indexOf(document.activeElement);render();if(i>=0)box.querySelectorAll('button')[i]?.focus()};
 const texts=$$('[data-i18n]').map(e=>[e,e.dataset.i18n]);
 function setLang(v){
   locale=['en','de','es','fr','pt-BR'].includes(v)?v:'en';
@@ -156,14 +157,25 @@ function setLang(v){
 }
 $('#language')?.addEventListener('change',e=>setLang(e.target.value));
 
+/* "More" menu closes on outside click and Escape */
+const menu=$('.nav-more');
+if(menu){
+  addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('.nav-menu a'))menu.open=false});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+}
+/* copy button for command blocks that do not have one */
+$$('.cmd').forEach(box=>{if(box.querySelector('button'))return;const b=el('button','text',tr('Copy')),pre=box.querySelector('pre');
+  b.onclick=async()=>{try{await navigator.clipboard.writeText(pre.textContent);b.textContent=tr('Copied')}catch{getSelection().selectAllChildren(pre);b.textContent=tr('Selected')}setTimeout(()=>b.textContent=tr('Copy'),2000)};
+  redraw.push(()=>b.textContent=tr('Copy'));box.append(b)});
+
 /* home: copy, generations */
 if($('#copy'))$('#copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText($('#snip').textContent);b.textContent=tr('Copied')}catch{getSelection().selectAllChildren($('#snip'));b.textContent=tr('Selected')}setTimeout(()=>b.textContent=tr('Copy'),2000)};
 if($('#copy'))redraw.push(()=>$('#copy').textContent=tr('Copy'));
 if($('#gens')){
   let gens=[{n:1},{n:2},{n:3}],at=2,msg='Generation 3 is running.';
-  const show=()=>{$('#gens').replaceChildren(...gens.map((g,i)=>{const b=el('button','gen'+(i===at?' on':'')+(g.bad?' bad':''));
+  const show=()=>{keepFocus($('#gens'),()=>$('#gens').replaceChildren(...gens.map((g,i)=>{const b=el('button','gen'+(i===at?' on':'')+(g.bad?' bad':''));
     b.append(el('b',null,g.n),el('span',null,g.bad?'broken':i===at?'active':'known good'));
-    b.onclick=()=>{at=i;msg=g.bad?`Generation ${g.n} is broken. Roll back.`:`Booted generation ${g.n}.`;show()};return b}));$('#gmsg').textContent=tr(msg)};
+    b.onclick=()=>{at=i;msg=g.bad?`Generation ${g.n} is broken. Roll back.`:`Booted generation ${g.n}.`;show()};return b})));$('#gmsg').textContent=tr(msg)};
   $('#upd').onclick=()=>{if(gens[at].bad)msg='Roll back before updating.';else{const n=gens.at(-1).n+1;gens.push({n});if(gens.length>4)gens.shift();at=gens.length-1;msg=`Generation ${n} is running.`}show()};
   $('#brk').onclick=()=>{gens[at].bad=true;msg=`Generation ${gens[at].n} is broken. Your files are untouched.`;show()};
   $('#back').onclick=()=>{const i=gens.findLastIndex((g,j)=>!g.bad&&j<at);if(i<0)msg='No older healthy generation.';else{at=i;msg=`Rolled back to generation ${gens[i].n}.`}show()};
@@ -182,7 +194,7 @@ if($('#chan')){
   const T={N:['New','substantial changes'],L:['LTS','long maintenance'],M:['Mini','a small set of changes'],B:['Best','a curated set of features'],P:['Popular','commonly requested choices']};
   let c='U',k='N';
   const show=()=>{for(const [id,map,cur,set] of [['#chan',C,c,v=>c=v],['#type',T,k,v=>k=v]])
-      $(id).replaceChildren(...Object.keys(map).map(x=>{const b=el('button',null,`${x} ${map[x][0]}`);b.setAttribute('aria-pressed',x===cur);b.onclick=()=>{set(x);show()};return b}));
+      keepFocus($(id),()=>$(id).replaceChildren(...Object.keys(map).map(x=>{const b=el('button',null,`${x} ${map[x][0]}`);b.setAttribute('aria-pressed',x===cur);b.onclick=()=>{set(x);show()};return b})));
     $('#label').textContent=`1.0.0 ${c} ${k}`;$('#meaning').textContent=`${tr(C[c][0])}: ${tr(C[c][1])}. ${tr(T[k][0])}: ${tr(T[k][1])}.`};
   redraw.push(show);show();
 }
@@ -191,8 +203,8 @@ if($('#chan')){
 if($('#policies')){
   const pol={browser:'latest',editor:'pin:1.4',tool:'track:stable'},opts=['latest','track:stable','pin:1.4'],out=$('#out');
   const say=s=>{out.append(s+'\n');out.scrollTop=out.scrollHeight};
-  const show=()=>$('#policies').replaceChildren(...Object.keys(pol).map(a=>{const r=el('div','policy');r.dir='ltr';r.append(el('b',null,a));
-    for(const p of opts){const b=el('button',null,p);b.setAttribute('aria-pressed',pol[a]===p);b.onclick=()=>{pol[a]=p;show();say(`# ${a} -> ${p}`)};r.append(b)}return r}));
+  const show=()=>keepFocus($('#policies'),()=>$('#policies').replaceChildren(...Object.keys(pol).map(a=>{const r=el('div','policy');r.dir='ltr';r.append(el('b',null,a));
+    for(const p of opts){const b=el('button',null,p);b.setAttribute('aria-pressed',pol[a]===p);b.onclick=()=>{pol[a]=p;show();say(`# ${a} -> ${p}`)};r.append(b)}return r})));
   const cmds={help:()=>'help  list  release  motto  clear\n(web demo, not the real Aqua CLI)',list:()=>Object.entries(pol).map(([a,p])=>a.padEnd(10)+p).join('\n'),release:()=>'Percent Linux 0.1 Astraea\nbase: Debian 13 Trixie (amd64)',motto:()=>'Patience is a virtue.'};
   $('#term').onsubmit=e=>{e.preventDefault();const v=$('#in').value.trim();$('#in').value='';if(!v)return;if(v==='clear'){out.textContent='';return}say('$ '+v);say(Object.hasOwn(cmds,v)?cmds[v]():'unknown command, type help')};
   say('Type help to start.');show();
