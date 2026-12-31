@@ -101,7 +101,7 @@ page('index.html','Percent Linux 0.1 Astraea',f"""
     <h1 dir="ltr">Your system.<br>Your choices.</h1>
     <p class="ryoku-hero-tagline">Patience is a virtue.</p>
     {lead('A Debian based distribution that stays in your hands. This one is still being built.','توزیعی بر پایه Debian که اختیارش با توست و هنوز در حال ساخت است.')}
-    <div class="hero-actions">{t('a','Get Percent','Percent را بگیر','class="btn" href="#get"')}{t('a','Explore the system','Explore the system','class="text" href="#foundation"')}</div>
+    <div class="hero-actions">{t('a','Get Percent','Percent را بگیر','class="btn" href="#get"')}{t('a','Look inside','Look inside','class="text" href="#foundation"')}</div>
     <div class="ryoku-hero-meta"><span>EARLY DEVELOPMENT</span><span>DEBIAN 13 / TRIXIE</span></div>
   </div>
 </section>
