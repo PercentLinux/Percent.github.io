@@ -53,7 +53,7 @@ def page(file,title,body):
 <meta property="og:url" content="{canonical}">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=20261231-2">
+<link rel="stylesheet" href="style.css?v=20261231-3">
 </head>
 <body data-page="{file[:-5]}">
 <header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
@@ -63,7 +63,7 @@ def page(file,title,body):
 </main>
 {foot}
 <script src="photo.js?v=20261228-6"></script>
-<script src="app.js?v=20261229-1"></script>
+<script src="app.js?v=20261231-2"></script>
 </body>
 </html>
 '''
