@@ -255,3 +255,32 @@ if(calm||!('IntersectionObserver' in window)){
 }
 
 setLang(locale);
+
+
+/* Hero video: respect reduced-motion preferences and provide a pause control. */
+const heroVideo=$('.ryoku-hero-video');
+const heroVideoToggle=$('.hero-video-toggle');
+if(heroVideo){
+  const syncHeroVideoControl=()=>{
+    if(!heroVideoToggle)return;
+    const paused=heroVideo.paused;
+    heroVideoToggle.setAttribute('aria-pressed',String(paused));
+    heroVideoToggle.setAttribute('aria-label',paused?'Play background video':'Pause background video');
+    const symbol=heroVideoToggle.querySelector('span');
+    if(symbol)symbol.textContent=paused?'▶':'Ⅱ';
+  };
+  heroVideo.addEventListener('play',syncHeroVideoControl);
+  heroVideo.addEventListener('pause',syncHeroVideoControl);
+  if(heroVideoToggle){
+    heroVideoToggle.addEventListener('click',()=>{
+      if(heroVideo.paused)heroVideo.play().catch(syncHeroVideoControl);
+      else heroVideo.pause();
+    });
+  }
+  if(!calm)heroVideo.play().catch(syncHeroVideoControl);
+  syncHeroVideoControl();
+  const motionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
+  motionQuery.addEventListener?.('change',event=>{
+    if(event.matches)heroVideo.pause();
+  });
+}
