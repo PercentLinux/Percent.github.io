@@ -4,7 +4,7 @@ ORG='https://github.com/PercentLinux'; CODE='https://github.com/IrahaX/percent-l
 PUR='https://github.com/IrahaX/Percent-User-Repo'; ISSUES=ORG+'/PercentLinux.github.io/issues'
 
 def t(tag,en,fa,attrs=''): return f'<{tag} {attrs} data-i18n="{escape(en)}">{en}</{tag}>'
-NAV=[('showroom.html','Showroom','Showroom'),('download.html','Get','Get')]
+NAV=[('showroom.html','Showroom','Showroom'),('apps.html','Apps','Apps'),('docs.html','Docs','Docs'),('download.html','Get','Get')]
 MORE=[('download.html','Get Percent','Get Percent'),('apps.html','Apps','Apps'),('versions.html','Versions','Versions'),('docs.html','Docs','Docs'),('changelog.html','Changelog','Changelog'),('verify.html','Verify downloads','Verify downloads'),('security.html','Security','Security'),('faq.html','FAQ','FAQ'),('support.html','Support','Support'),('develop.html','Develop','Develop')]
 LANG_SWITCH='<label class="language-globe" title="Choose language"><span class="sr-only">Choose language</span><select id="language" aria-label="Choose language"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt-BR">Português (Brasil)</option></select><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></label>'
 
@@ -101,12 +101,12 @@ page('index.html','Percent Linux 0.1 Astraea',f"""
     <h1 dir="ltr">Your system.<br>Your choices.</h1>
     <p class="ryoku-hero-tagline">Patience is a virtue.</p>
     {lead('A Debian based distribution that stays in your hands. This one is still being built.','توزیعی بر پایه Debian که اختیارش با توست و هنوز در حال ساخت است.')}
-    {t('a','Get Percent','Percent را بگیر','class="btn" href="#get"')}
+    <div class="hero-actions">{t('a','Get Percent','Percent را بگیر','class="btn" href="#get"')}{t('a','Explore the system','Explore the system','class="text" href="#foundation"')}</div>
     <div class="ryoku-hero-meta"><span>EARLY DEVELOPMENT</span><span>DEBIAN 13 / TRIXIE</span></div>
   </div>
 </section>
 <canvas class="dither" aria-hidden="true"></canvas>
-<section class="overview">
+<section class="overview" id="foundation">
   <div class="overview-heading"><p class="eyebrow">THE FOUNDATION <span>/</span> 01</p><h2 data-i18n="A system built around choice">A system built around choice</h2></div>
   <div class="feats">{feats}</div>
 </section>
