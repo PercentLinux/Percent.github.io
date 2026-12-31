@@ -605,3 +605,41 @@ footer .foot-image{max-height:420px;object-fit:cover;object-position:center 55%}
  .ryoku-hero-image{animation:none!important;transform:none}
  .ryoku-hero-lines,.ryoku-hero-cross{animation:none!important}
 }
+
+
+/* Cinematic hero video — reuse the existing Abbey still as its poster */
+.ryoku-hero-video{
+  position:absolute;inset:0;z-index:0;
+  display:block;width:100%;height:100%;
+  object-fit:cover;object-position:center 48%;
+  filter:grayscale(1) sepia(.28) contrast(1.24) brightness(.69);
+  background:#070606;
+}
+.hero-video-credit,.hero-video-toggle{
+  position:absolute;z-index:7;bottom:24px;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:34px;padding:7px 11px;
+  border:1px solid rgba(232,220,200,.34);
+  background:rgba(7,6,6,.38);
+  color:rgba(232,220,200,.82);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  font:400 .62rem/1.2 Mono,monospace;
+  letter-spacing:.12em;text-decoration:none;
+}
+.hero-video-credit{left:clamp(22px,5.2vw,88px)}
+.hero-video-toggle{right:clamp(22px,5.2vw,88px);cursor:pointer}
+.hero-video-credit:hover,.hero-video-toggle:hover{
+  color:#070606;background:#E8DCC8;border-color:#E8DCC8
+}
+.hero-video-toggle:focus-visible,.hero-video-credit:focus-visible{
+  outline:2px solid #E8DCC8;outline-offset:4px
+}
+@media(max-width:760px){
+  .hero-video-credit,.hero-video-toggle{bottom:16px;font-size:.55rem;padding:7px 9px}
+  .hero-video-credit{left:6vw}
+  .hero-video-toggle{right:6vw}
+}
+@media(prefers-reduced-motion:reduce){
+  .ryoku-hero-video{animation:none!important;transform:none}
+}
