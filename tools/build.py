@@ -20,7 +20,7 @@ def page(file,title,body):
         'verify.html': 'Learn how to verify Percent Linux build outputs and check their integrity.',
         'security.html': 'Security principles, package trust and responsible reporting for Percent Linux.',
         'faq.html': 'Answers about the current state, development, installation and roadmap of Percent Linux.',
-        'support.html': 'Find documentation and project issue trackers for Percent Linux support.',
+        'support.html': 'Support the development of Percent Linux. See how to contribute and the status of future financial support options.',
         'develop.html': 'How to contribute to Percent Linux and its related projects.'
     }
     description = descriptions.get(file, 'Percent Linux is a Debian-based Linux distribution in active development.')
@@ -36,6 +36,7 @@ def page(file,title,body):
       +'</div>'+foot_image+'<div class="fine">'
       +t('p','Percent 2026, MIT','Percent 2026, MIT')
       +'</div></footer>')
+    page_css = '<link rel="stylesheet" href="support.css?v=20261231-1">' if file == 'support.html' else ''
     html=f'''<!doctype html>
 <html lang="en" dir="ltr">
 <head>
@@ -54,6 +55,7 @@ def page(file,title,body):
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="style.css?v=20261231-3">
+{page_css}
 </head>
 <body data-page="{file[:-5]}">
 <header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
@@ -356,24 +358,56 @@ page('faq.html','FAQ | Percent Linux',f"""
 """)
 
 # ---------- support
-page('support.html','Support | Percent Linux',f"""
-<section class="top">
-  {t('h1','Support','Support')}
-  {lead('Percent is an early-stage project. Support currently happens through the project documentation and GitHub issue trackers, not a staffed support service.','Percent is an early-stage project. Support currently happens through the project documentation and GitHub issue trackers, not a staffed support service.')}
-  <div class="project-grid">
-    <article>{t('h2','Build problems','Build problems')}<p data-i18n="Check the Debian 13 host requirements and build steps first. Include the failing command and the relevant error output when opening an issue.">Check the Debian 13 host requirements and build steps first. Include the failing command and the relevant error output when opening an issue.</p><a class="btn-outline" href="https://github.com/irahax/percent-linux/blob/main/docs/BUILD.md" data-i18n="Build guide">Build guide</a></article>
-    <article>{t('h2','Project bugs','Project bugs')}<p data-i18n="Use the Percent Linux issue tracker for reproducible rootfs, metadata, validation or documentation problems.">Use the Percent Linux issue tracker for reproducible rootfs, metadata, validation or documentation problems.</p><a class="btn-outline" href="https://github.com/irahax/percent-linux/issues" data-i18n="Percent Linux issues">Percent Linux issues</a></article>
-    <article>{t('h2','Aqua and desktop issues','Aqua and desktop issues')}<p data-i18n="Report Aqua issues in the Aqua repository and %Shell issues in the %Shell repository, with the project version and a minimal reproduction.">Report Aqua issues in the Aqua repository and %Shell issues in the %Shell repository, with the project version and a minimal reproduction.</p><a class="btn-outline" href="https://github.com/irahax/Aqua/issues" data-i18n="Aqua issues">Aqua issues</a></article>
-    <article>{t('h2','PUR contributions','PUR contributions')}<p data-i18n="Read the recipe format and security model before proposing a package recipe. The validator checks metadata; it does not replace review.">Read the recipe format and security model before proposing a package recipe. The validator checks metadata; it does not replace review.</p><a class="btn-outline" href="https://github.com/irahax/Percent-User-Repo/blob/main/CONTRIBUTING.md" data-i18n="PUR contribution guide">PUR contribution guide</a></article>
+page('support.html','Support the work | Percent Linux',f"""
+<section class="support-hero top">
+  <div class="support-hero-copy">
+    <p class="support-eyebrow">PERCENT / OPEN-SOURCE DEVELOPMENT</p>
+    {t('h1','Support the work.','Support the work.')}
+    {lead('Help build a more deliberate Linux experience. Percent is developed in public, one piece at a time.','Help build a more deliberate Linux experience. Percent is developed in public, one piece at a time.')}
+    <div class="support-status" role="status">
+      <span class="support-status-index">STATUS / 01</span>
+      <div>
+        {t('h2','Financial support is not open yet.','Financial support is not open yet.')}
+        <p data-i18n="We are preparing a transparent way to support the project. No payment provider, donation link or bank details are active on this page.">We are preparing a transparent way to support the project. No payment provider, donation link or bank details are active on this page.</p>
+      </div>
+      <span class="support-status-label">IN PREPARATION</span>
+    </div>
+  </div>
+  <div class="support-index" aria-hidden="true"><span>01</span><span>BUILD IN PUBLIC</span><span>EST. / ASTRAEA</span></div>
+</section>
+<section class="support-section">
+  <div class="support-heading">
+    <p class="support-eyebrow">WHAT SUPPORT ENABLES / 01</p>
+    {t('h2','Help move the foundations forward.','Help move the foundations forward.')}
+    <p class="support-muted">Support would help sustain the work across the projects that make up Percent.</p>
+  </div>
+  <div class="support-grid">
+    <article class="support-card"><span class="support-number">01 / SYSTEM</span><h3>Percent Linux</h3><p>Debian-based system engineering, release tooling, hardware testing and a reliable foundation for Astraea.</p><a href="https://github.com/irahax/percent-linux" class="support-link">Explore the source <span aria-hidden="true">↗</span></a></article>
+    <article class="support-card"><span class="support-number">02 / PACKAGES</span><h3>Aqua</h3><p>Package management workflows, source policies and safer, more understandable software operations.</p><a href="https://github.com/irahax/Aqua" class="support-link">Explore the source <span aria-hidden="true">↗</span></a></article>
+    <article class="support-card"><span class="support-number">03 / DESKTOP</span><h3>%Shell</h3><p>A coherent desktop layer, carefully considered interaction and a distinct Percent environment.</p><a href="https://github.com/irahax/percent-shell" class="support-link">Explore the source <span aria-hidden="true">↗</span></a></article>
+    <article class="support-card"><span class="support-number">04 / ECOSYSTEM</span><h3>PUR</h3><p>Community package recipes, validation tooling and the review practices needed to build trust.</p><a href="https://github.com/irahax/Percent-User-Repo" class="support-link">Explore the source <span aria-hidden="true">↗</span></a></article>
   </div>
 </section>
-<section>
-  {t('h2','Before opening an issue','Before opening an issue')}
-  <div class="feature-list">
-    <p data-i18n="Include the Percent release label and host distribution version.">Include the Percent release label and host distribution version.</p>
-    <p data-i18n="List the exact command and the complete relevant error message.">List the exact command and the complete relevant error message.</p>
-    <p data-i18n="Describe what you expected and what happened instead.">Describe what you expected and what happened instead.</p>
-    <p data-i18n="Remove passwords, access tokens, private keys and personal data from logs before posting.">Remove passwords, access tokens, private keys and personal data from logs before posting.</p>
+<section class="support-section support-transparency">
+  <div>
+    <p class="support-eyebrow">ACCOUNTABILITY / 02</p>
+    {t('h2','Transparency before transactions.','Transparency before transactions.')}
+  </div>
+  <div class="support-transparency-copy">
+    <p>Before financial support opens, this page will identify the receiving party, the payment provider, any applicable fees and the intended use of contributions. A payment option will only be added after its availability and terms have been checked.</p>
+    <p class="support-warning">Do not send money to personal accounts or unofficial links claiming to represent Percent. There is no active donation destination at this time.</p>
+  </div>
+</section>
+<section class="support-section support-contribute">
+  <div class="support-heading">
+    <p class="support-eyebrow">NO PAYMENT REQUIRED / 03</p>
+    {t('h2','There are other ways to help.','There are other ways to help.')}
+    <p class="support-muted">Useful contributions are not limited to money. You can help make the project better today.</p>
+  </div>
+  <div class="support-ways">
+    <a href="develop.html"><span>01</span><strong>Contribute code and ideas</strong><span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/irahax/percent-linux/issues"><span>02</span><strong>Test builds and report issues</strong><span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/irahax/percent-linux/tree/main/docs"><span>03</span><strong>Improve documentation</strong><span aria-hidden="true">↗</span></a>
   </div>
 </section>
 """)
