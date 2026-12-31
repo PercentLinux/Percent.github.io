@@ -431,3 +431,39 @@ body :is(.btn,.btn-outline,.text,button):focus-visible{clip-path:none}
 /* Phones: give the command the full width, button below it */
 @media(max-width:760px){.cmd{flex-direction:column;align-items:stretch;gap:10px;padding:14px 16px}.cmd pre{flex:none;width:100%}.cmd .text{align-self:flex-end}}
 #rootfs .small+.btn-outline{margin-top:16px}
+
+
+/* 2026.12 visual and interaction polish */
+:root{color-scheme:dark;--surface:#100e0b;--line-soft:rgba(232,220,200,.18)}
+html{scroll-padding-top:92px}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3{ text-wrap:balance }
+p{text-wrap:pretty}
+img{max-width:100%}
+::selection{background:var(--sage);color:var(--bg)}
+section{scroll-margin-top:92px}
+body:not(:has(.ryoku-hero)) .nav{position:sticky;top:0;z-index:100;background:rgba(7,6,6,.91);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom-color:var(--line-soft)}
+body:has(.ryoku-hero) .nav{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.nav .brand{flex:0 0 auto;letter-spacing:.015em}
+.nav .brand img{object-fit:contain}
+.nav nav>a,.nav-more>summary{min-height:44px;border-radius:0}
+.nav nav>a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--sage);text-underline-offset:7px;text-decoration-thickness:1px}
+.nav-menu{max-height:min(72svh,560px);overflow-y:auto;overscroll-behavior:contain;border-color:rgba(232,220,200,.28);box-shadow:0 18px 48px rgba(0,0,0,.42)}
+.nav-menu a{min-height:40px;display:flex;align-items:center}
+.nav a:focus-visible,.nav button:focus-visible,.nav summary:focus-visible,.nav select:focus-visible{outline:2px solid var(--sage);outline-offset:4px}
+.overview .feats div{transition:background .2s ease}
+@media(hover:hover){.overview .feats div:hover{background:rgba(232,220,200,.035)}.overview .feats div:hover h3{text-decoration:underline;text-underline-offset:6px}table tr:hover{background:rgba(232,220,200,.035)}}
+table tr{transition:background .18s ease}
+table th{color:var(--sage);font-weight:600}
+.cmd,.term{background:linear-gradient(135deg,rgba(232,220,200,.035),transparent 58%);border-color:rgba(232,220,200,.25)}
+.cmd pre{line-height:1.85}
+.cmd .text{min-width:72px}
+#cells button{border-radius:0}
+#cells button:focus-visible,.gen:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.status-grid article,.project-grid article,.security-grid article,.doc-card{background:rgba(232,220,200,.012)}
+footer .cols h3{color:var(--sage)}
+footer .fine{border-top:1px solid var(--line-soft)}
+a:not(.btn):not(.btn-outline):not(.doc-card):hover{text-underline-offset:4px}
+@media(max-width:760px){body:not(:has(.ryoku-hero)) .nav{top:0}.nav nav>a,.nav-more>summary{min-height:44px}.nav-menu{max-height:68svh}}
+@media(max-width:420px){.nav nav{gap:clamp(8px,2.2vw,12px)}.nav nav>a,.nav-more>summary{font-size:.76rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
