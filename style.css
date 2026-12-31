@@ -467,3 +467,141 @@ a:not(.btn):not(.btn-outline):not(.doc-card):hover{text-underline-offset:4px}
 @media(max-width:760px){body:not(:has(.ryoku-hero)) .nav{top:0}.nav nav>a,.nav-more>summary{min-height:44px}.nav-menu{max-height:68svh}}
 @media(max-width:420px){.nav nav{gap:clamp(8px,2.2vw,12px)}.nav nav>a,.nav-more>summary{font-size:.76rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Percent editorial redesign — existing artwork only */
+:root{color-scheme:dark;--rule:rgba(232,220,200,.22);--panel:#100e0b}
+html{scroll-padding-top:92px}
+body{background:radial-gradient(ellipse at 50% 0%,rgba(76,65,54,.13),transparent 40rem),#070606;color:#E8DCC8;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+::selection{background:#E8DCC8;color:#070606}
+section{scroll-margin-top:92px}
+body:not(:has(.ryoku-hero)) .nav{position:sticky;top:0;z-index:100;background:rgba(7,6,6,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--rule)}
+.nav{min-height:78px;padding:12px clamp(22px,5.2vw,88px)}
+.nav .brand{gap:12px;font-size:1.08rem;letter-spacing:.025em}
+.nav .brand img{width:42px;height:34px;object-fit:contain}
+.nav nav{gap:clamp(18px,2.5vw,38px)}
+.nav nav>a,.nav-more>summary{min-height:44px;font-size:.94rem}
+.nav nav>a[aria-current="page"]{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+body .nav nav>a[href="download.html"]{min-height:42px;padding:8px 18px;color:#070606!important;background:#E8DCC8!important;text-decoration:none!important;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));transition:background .2s ease,color .2s ease,translate .2s ease}
+body .nav nav>a[href="download.html"]:hover{color:#E8DCC8!important;background:#6D5E4F!important;translate:0 -2px}
+.nav-menu{min-width:220px;max-height:min(70svh,560px);overflow:auto;overscroll-behavior:contain;background:#0b0907;border:1px solid var(--rule);box-shadow:0 22px 60px rgba(0,0,0,.48)}
+.nav-menu a{min-height:42px;display:flex;align-items:center}
+.nav-menu a:hover{padding-inline-start:18px}
+.nav .language-globe{margin-inline-start:0}
+.nav :is(a,summary,select):focus-visible{outline:2px solid #E8DCC8;outline-offset:5px}
+
+/* Single image-led hero; no new artwork */
+body:has(.ryoku-hero) .nav{position:absolute;inset:0 0 auto;min-height:82px;padding-inline:clamp(22px,5.2vw,88px);background:linear-gradient(180deg,rgba(7,6,6,.82),rgba(7,6,6,.08));border-bottom:1px solid rgba(232,220,200,.14);backdrop-filter:blur(5px)}
+.ryoku-hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(700px,92svh);width:100%;max-width:none;margin:0;padding:0;position:relative;isolation:isolate;overflow:hidden;background:#070606}
+.ryoku-hero-art,.ryoku-hero-copy{grid-area:1/1}
+.ryoku-hero-art{height:100%;min-height:0;position:relative;overflow:hidden;background:#070606}
+.ryoku-hero-image{width:100%;height:100%;display:block;object-fit:cover;object-position:center 48%;filter:grayscale(1) sepia(.28) contrast(1.24) brightness(.69);transform:scale(1.015)}
+.ryoku-hero-art:before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 70% 32%,transparent 0 18%,rgba(7,6,6,.06) 58%,rgba(7,6,6,.36) 100%),linear-gradient(90deg,rgba(7,6,6,.64),rgba(7,6,6,.18) 54%,transparent)}
+.ryoku-hero-art:after{content:"";position:absolute;z-index:2;inset:32% 0 0;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(7,6,6,.16) 33%,rgba(7,6,6,.76) 76%,#070606)}
+.ryoku-hero-lines{z-index:3;opacity:.42;mix-blend-mode:screen}
+.ryoku-hero-cross{z-index:4}
+.ryoku-hero-scene-meta{top:112px;bottom:auto;left:clamp(22px,5.2vw,88px);right:clamp(22px,5.2vw,88px);z-index:4;font-size:.66rem;letter-spacing:.16em}
+.ryoku-hero-copy{z-index:5;align-self:end;justify-self:center;width:min(1500px,100%);margin:0;padding:0 clamp(22px,7vw,112px) clamp(56px,8.5vh,100px);position:relative}
+.ryoku-hero-copy .eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 22px;color:#E8DCC8;font-size:.72rem}
+.ryoku-hero-copy .eyebrow span{color:#B9A88F}
+.ryoku-hero-copy h1{max-width:10ch;margin:0 0 22px;font-size:clamp(4.8rem,10.6vw,10.7rem);line-height:.86;letter-spacing:-.075em;text-shadow:0 5px 40px rgba(0,0,0,.32)}
+.ryoku-hero-tagline{margin:0 0 12px;color:#E8DCC8;font:400 clamp(.76rem,1vw,.9rem)/1.6 Mono,monospace;letter-spacing:.17em;text-transform:uppercase}
+.ryoku-hero-copy .lead{max-width:43ch;margin:0 0 26px;color:rgba(232,220,200,.82);font-size:clamp(1rem,1.45vw,1.2rem);line-height:1.7}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-actions .btn{min-height:50px;padding:13px 24px}
+.hero-actions .text{min-height:50px;padding:12px 20px;border-color:rgba(232,220,200,.48)}
+.hero-actions .text:after{content:"↗";font:400 1rem Mono,monospace;margin-inline-start:12px}
+.ryoku-hero-meta{max-width:1280px;margin-top:32px;padding-top:13px;border-top:1px solid rgba(232,220,200,.3);color:rgba(232,220,200,.72);font-size:.65rem;letter-spacing:.15em}
+.dither{height:34px;opacity:.75}
+.overview{padding-top:82px;padding-bottom:105px}
+.overview-heading{align-items:end;margin-bottom:42px}
+.overview-heading .eyebrow{font:400 .68rem/1.5 Mono,monospace;letter-spacing:.16em;color:#9B9387}
+.overview-heading h2{max-width:13ch;margin:0;font-size:clamp(2.6rem,5.6vw,5.7rem);line-height:.96;letter-spacing:-.055em}
+.overview .feats{grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.overview .feats div{position:relative;padding:25px 22px 30px 0;min-height:190px;border-inline-end:1px solid var(--rule)}
+.overview .feats div+div{padding-inline-start:22px}
+.overview .feats div:last-child{border:0}
+.overview .feats div:before{display:block;margin-bottom:28px;color:#9B8066;font:400 .7rem/1 Mono,monospace;letter-spacing:.14em}
+.overview .feats div:nth-child(1):before{content:"01 / FOUNDATION"}
+.overview .feats div:nth-child(2):before{content:"02 / DESKTOP"}
+.overview .feats div:nth-child(3):before{content:"03 / PACKAGES"}
+.overview .feats div:nth-child(4):before{content:"04 / CONTROL"}
+.overview .feats h3{font-size:clamp(1.8rem,2.6vw,2.8rem);margin-bottom:12px}
+.overview .feats p{max-width:23ch;color:#9B9387;font-size:.98rem;line-height:1.7}
+section:not(.ryoku-hero){max-width:1320px;padding:clamp(62px,8vw,108px) clamp(22px,5.2vw,88px)}
+#build{scroll-margin-top:110px}
+#build h4{font:400 .75rem/1.5 Mono,monospace;letter-spacing:.12em;text-transform:uppercase;color:#9B9387}
+#build .cmd{padding:22px 24px;background:linear-gradient(120deg,rgba(232,220,200,.055),rgba(232,220,200,.01));border:1px solid var(--rule)}
+#build pre{font-size:.82rem}
+.split{gap:clamp(28px,5vw,72px)}
+.split h2,section>h2{font-size:clamp(2.6rem,5vw,5.3rem);line-height:.97;letter-spacing:-.05em}
+.split .lead,section>.lead{color:#9B9387;line-height:1.75}
+.photo{border:1px solid rgba(232,220,200,.18);background:#0d0b08}
+#get .photo{filter:sepia(.16) contrast(1.05)}
+table{border-top:1px solid var(--rule)}
+table tr{border-block:1px solid var(--rule)}
+table th,table td{padding:20px 14px 20px 0}
+#progress .count output{color:#E8DCC8;font-size:clamp(5rem,12vw,9rem)}
+.gens{gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.gens .gen{border:0;border-inline-end:1px solid var(--rule);padding:20px;background:transparent}
+.gens .gen:last-child{border:0}
+.gens .gen b{font-size:clamp(2.8rem,5vw,4.3rem)}
+.gens .gen.on{background:rgba(232,220,200,.09);color:#E8DCC8}
+footer{padding-top:70px;border-top:1px solid var(--rule);background:#090806}
+footer .cols{max-width:1320px;padding-inline:clamp(22px,5.2vw,88px);gap:44px}
+footer .cols h3{font-size:1.45rem;letter-spacing:.02em}
+footer .cols a{font-size:.96rem;color:#9B9387;transition:color .18s ease,translate .18s ease}
+footer .cols a:hover{color:#E8DCC8;translate:3px 0}
+footer .fine{max-width:1320px;padding:22px clamp(22px,5.2vw,88px) 42px;border-top:1px solid var(--rule);color:#81786d}
+footer .foot-visual{margin-top:56px}
+footer .foot-image{max-height:420px;object-fit:cover;object-position:center 55%}
+.status-grid article,.project-grid article,.security-grid article,.doc-card{border-color:var(--rule);background:rgba(232,220,200,.018)}
+@media(max-width:900px){
+ .nav{gap:16px}.nav nav{gap:18px}
+ .overview .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .overview .feats div:nth-child(2){border-inline-end:0}
+ .overview .feats div:nth-child(3),.overview .feats div:nth-child(4){border-top:1px solid var(--rule)}
+ .overview .feats div:nth-child(4){border-inline-end:0}
+}
+@media(max-width:760px){
+ .nav{min-height:72px;flex-wrap:wrap;gap:4px 16px;padding:10px 5vw}
+ .nav .brand{font-size:1rem}
+ .nav nav{order:2;flex:1 0 100%;width:100%;min-width:0;justify-content:space-between;gap:9px;overflow:visible;white-space:normal}
+ .nav nav>a,.nav-more>summary{font-size:.78rem;min-height:40px}
+ body:has(.ryoku-hero) .nav{min-height:96px;padding:10px 5vw}
+ .ryoku-hero{grid-template-rows:minmax(780px,94svh)}
+ .ryoku-hero-copy{padding:0 6vw 52px}
+ .ryoku-hero-copy h1{font-size:clamp(4.2rem,13vw,6.4rem);line-height:.9}
+ .ryoku-hero-scene-meta{top:122px;left:6vw;right:6vw;font-size:.58rem}
+ .ryoku-hero-art:before{background:linear-gradient(90deg,rgba(7,6,6,.44),rgba(7,6,6,.08) 92%)}
+ .overview{padding-top:62px;padding-bottom:72px}
+ .overview-heading{display:block;margin-bottom:28px}
+ .overview-heading h2{max-width:14ch}
+ .overview .feats div{min-height:168px;padding:19px 12px 22px 0}
+ .overview .feats div+div{padding-inline-start:12px}
+ .overview .feats div:before{margin-bottom:20px;font-size:.62rem}
+ .split{grid-template-columns:1fr;gap:24px}
+ .split .photo{max-height:360px}
+ #progress .count{text-align:left}
+ footer .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px}
+}
+@media(max-width:420px){
+ .nav{padding-inline:4vw}
+ .nav nav{gap:6px}
+ .nav nav>a,.nav-more>summary{font-size:.72rem}
+ .nav .language-globe{width:26px}
+ .ryoku-hero{grid-template-rows:minmax(750px,96svh)}
+ .ryoku-hero-copy{padding-inline:5vw;padding-bottom:42px}
+ .ryoku-hero-copy h1{font-size:clamp(3.55rem,14vw,4.8rem)}
+ .ryoku-hero-copy .lead{font-size:.96rem}
+ .hero-actions{gap:8px}
+ .hero-actions .btn,.hero-actions .text{padding-inline:14px;font-size:.84rem}
+ .ryoku-hero-scene-meta{font-size:.51rem;letter-spacing:.08em}
+ .overview .feats{grid-template-columns:1fr 1fr}
+ .overview .feats div{min-height:158px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ryoku-hero-image{animation:none!important;transform:none}
+ .ryoku-hero-lines,.ryoku-hero-cross{animation:none!important}
+}
