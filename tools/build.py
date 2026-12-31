@@ -1,7 +1,7 @@
 """Writes the HTML pages from one shared header and footer. Run: python3 tools/build.py"""
 from html import escape
 ORG='https://github.com/PercentLinux'; CODE='https://github.com/IrahaX/percent-linux'
-PUR='https://github.com/IrahaX/Percent-User-Repo'; ISSUES=ORG+'/Percent.github.io/issues'
+PUR='https://github.com/IrahaX/Percent-User-Repo'; ISSUES=ORG+'/PercentLinux.github.io/issues'
 
 def t(tag,en,fa,attrs=''): return f'<{tag} {attrs} data-i18n="{escape(en)}">{en}</{tag}>'
 NAV=[('showroom.html','Showroom','Showroom'),('download.html','Get','Get')]
@@ -9,6 +9,22 @@ MORE=[('download.html','Get Percent','Get Percent'),('apps.html','Apps','Apps'),
 LANG_SWITCH='<label class="language-globe" title="Choose language"><span class="sr-only">Choose language</span><select id="language" aria-label="Choose language"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt-BR">Português (Brasil)</option></select><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></label>'
 
 def page(file,title,body):
+    descriptions = {
+        'index.html': 'Percent Linux is a Debian 13-based distribution focused on choice, transparency and user control. Astraea 0.1 is in early development.',
+        'download.html': 'Build the Percent Linux Astraea 0.1 Debian 13 root filesystem. A bootable image and installer are not available yet.',
+        'docs.html': 'Technical documentation for building, understanding and contributing to Percent Linux.',
+        'showroom.html': 'The official Percent Linux showroom. Desktop screenshots will be published here when they are ready.',
+        'apps.html': 'Explore the Percent Linux tools, including Aqua, %Shell and the Percent User Repository, with their current development status.',
+        'versions.html': 'Learn how Percent Linux release numbers, channels and release types are structured.',
+        'changelog.html': 'Development notes and release history for Percent Linux Astraea.',
+        'verify.html': 'Learn how to verify Percent Linux build outputs and check their integrity.',
+        'security.html': 'Security principles, package trust and responsible reporting for Percent Linux.',
+        'faq.html': 'Answers about the current state, development, installation and roadmap of Percent Linux.',
+        'support.html': 'Find documentation and project issue trackers for Percent Linux support.',
+        'develop.html': 'How to contribute to Percent Linux and its related projects.'
+    }
+    description = descriptions.get(file, 'Percent Linux is a Debian-based Linux distribution in active development.')
+    canonical = 'https://percentlinux.github.io/' + ('' if file == 'index.html' else file)
     nav=''.join(t('a',en,en,f'href="{h}"'+(' aria-current="page"' if h==file else '')) for h,en,_ in NAV)
     more='<details class="nav-more"><summary>'+t('span','More','More')+'</summary><div class="nav-menu">'+''.join(t('a',en,en,f'href="{h}"'+(' aria-current="page"' if h==file else '')) for h,en,_ in MORE)+'</div></details>'
     foot_image = '' if file == 'showroom.html' else '<div class="foot-visual"><img class="foot-image" src="assets/footer-hallway.png" alt="" aria-hidden="true" loading="lazy"></div>'
@@ -16,7 +32,7 @@ def page(file,title,body):
     foot=('<footer id="index"><div class="cols">'
       +col('Explore',[('index.html','Home'),('download.html','Get Percent'),('apps.html','Apps'),('showroom.html','Showroom'),('versions.html','Versions')])
       +col('Learn',[('docs.html','Documentation'),('changelog.html','Changelog'),('verify.html','Verify downloads'),('security.html','Security'),('faq.html','FAQ'),('https://github.com/irahax/percent-linux/tree/main/docs','Source documentation')])
-      +col('Develop',[('develop.html','Contribute'),('support.html','Support'),('https://github.com/irahax/percent-linux','Percent Linux source'),('https://github.com/irahax/Aqua','Aqua source'),('https://github.com/irahax/percent-shell','%Shell source'),('https://github.com/irahax/Percent-User-Repo','PUR recipes'),('https://github.com/PercentLinux/Percent.github.io/issues','Report a problem')])
+      +col('Develop',[('develop.html','Contribute'),('support.html','Support'),('https://github.com/irahax/percent-linux','Percent Linux source'),('https://github.com/irahax/Aqua','Aqua source'),('https://github.com/irahax/percent-shell','%Shell source'),('https://github.com/irahax/Percent-User-Repo','PUR recipes'),('https://github.com/PercentLinux/PercentLinux.github.io/issues','Report a problem')])
       +'</div>'+foot_image+'<div class="fine">'
       +t('p','Percent 2026, MIT','Percent 2026, MIT')
       +'</div></footer>')
@@ -26,9 +42,18 @@ def page(file,title,body):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="Percent Linux 0.1 Astraea, a Debian 13 based Linux distribution in early development.">
+<meta name="description" content="{escape(description, quote=True)}">
+<meta name="theme-color" content="#070606">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Percent Linux">
+<meta property="og:title" content="{escape(title, quote=True)}">
+<meta property="og:description" content="{escape(description, quote=True)}">
+<meta property="og:url" content="{canonical}">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=20261229-1">
+<link rel="stylesheet" href="style.css?v=20261231-1">
 </head>
 <body data-page="{file[:-5]}">
 <header class="nav"><a class="brand" href="index.html"><img src="assets/percent-logo.png" alt="" width="34" height="28"><b>Percent</b></a>
