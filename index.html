@@ -23,7 +23,11 @@
 
 <section class="ryoku-hero">
   <div class="ryoku-hero-art">
-    <img class="ryoku-hero-image" src="assets/photos/abbey.jpg" alt="A ruined abbey in a monochrome engraved landscape" fetchpriority="high">
+    <video class="ryoku-hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/photos/abbey.jpg" aria-hidden="true">
+      <source src="https://www.pexels.com/download/video/33576509/" type="video/mp4">
+    </video>
+    <a class="hero-video-credit" href="https://www.pexels.com/video/aerial-view-of-foggy-historic-ruins-in-forest-33576509/" target="_blank" rel="noopener noreferrer">FOOTAGE / KENAN TURGUÇ</a>
+    <button class="hero-video-toggle" type="button" aria-label="Pause background video" aria-pressed="true"><span aria-hidden="true">Ⅱ</span></button>
     <svg class="ryoku-hero-lines" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
       <defs><pattern id="percent-contours" width="92" height="30" patternUnits="userSpaceOnUse">
         <path d="M-12 5 C5 -2 22 12 40 5 S75 -2 104 5 M-12 15 C5 8 22 22 40 15 S75 8 104 15 M-12 25 C5 18 22 32 40 25 S75 18 104 25" fill="none" stroke="#E8DCC8" stroke-opacity=".45" stroke-width=".8"/>
